@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rooster is a blues and rock band serving gritty guitars, deep grooves, and loud live shows.">
+    <meta name="theme-color" content="#12110f">
+    <title>Rooster — Blues & Rock</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="nav-shell">
+        <a class="brand" href="#top" aria-label="Rooster home">
+          <img class="brand-mark" src="assets/rooster-mark.svg" alt="" width="48" height="48">
+          <span class="brand-type">
+            <span class="brand-name">Rooster</span>
+            <span class="brand-tag">Blues & rock</span>
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span data-menu-label>Menu</span>
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-nav>
+          <a href="#about">About</a>
+          <a href="#music">Sound</a>
+          <a href="#shows">Live</a>
+          <a class="nav-cta" href="#booking">Book the band <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Independent blues & rock</p>
+          <h1 id="hero-title">
+            <span>Blues in</span>
+            <span>our <em>veins.</em></span>
+            <span>Rock in</span>
+            <span>our <em>roar.</em></span>
+          </h1>
+          <p class="hero-intro">Gritty guitars. Deep grooves. Songs with dirt under their fingernails and fire in their belly.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#music">Feel the sound <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#shows">Catch us live <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art" data-reveal>
+          <div class="hero-disc" aria-hidden="true">
+            <span class="disc-label">ROOSTER</span>
+          </div>
+          <img class="hero-rooster" src="assets/rooster-hero.svg" alt="Bold illustrated rooster in rust, gold, and cream" width="640" height="640">
+          <div class="hero-stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="stamp-path" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>
+              </defs>
+              <text><textPath href="#stamp-path">TURN IT UP • ROOSTER • TURN IT UP • </textPath></text>
+              <path class="stamp-bolt" d="M65 28 42 64h17l-5 28 24-39H61z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <span>Scroll to discover</span>
+          <span class="hero-foot-line" aria-hidden="true"></span>
+          <span>Played loud. Felt deep.</span>
+        </div>
+      </section>
+
+      <div class="marquee" aria-label="Blues, rock, soul, and live music">
+        <div class="marquee-track" aria-hidden="true">
+          <span>Blues</span><i>✦</i><span>Rock</span><i>✦</i><span>Soul</span><i>✦</i><span>Live</span><i>✦</i>
+          <span>Blues</span><i>✦</i><span>Rock</span><i>✦</i><span>Soul</span><i>✦</i><span>Live</span><i>✦</i>
+        </div>
+      </div>
+
+      <section class="about section" id="about" aria-labelledby="about-title">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">01 / The band</p>
+          <h2 id="about-title">Not just heard.<br><em>Felt.</em></h2>
+        </div>
+        <div class="about-copy" data-reveal>
+          <p class="lead">Rooster is blues and rock with the volume knob broken off.</p>
+          <p>We take the aching heart of the blues and the swagger of rock ’n’ roll, then push both until they howl. Expect rough-edged rhythms, soulful hooks, and a live show that leaves no one standing still.</p>
+          <p>No polish for polish’s sake. Just honest songs, played like they mean it.</p>
+          <a class="text-link text-link-dark" href="#booking">Bring the noise to your stage <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="about-values" data-reveal>
+          <div><span>01</span><strong>Grit</strong><p>Real textures. Real stories.</p></div>
+          <div><span>02</span><strong>Groove</strong><p>Rhythms that move you.</p></div>
+          <div><span>03</span><strong>Soul</strong><p>Every note has a pulse.</p></div>
+        </div>
+      </section>
+
+      <section class="music" id="music" aria-labelledby="music-title">
+        <div class="music-inner section">
+          <div class="music-heading" data-reveal>
+            <div>
+              <p class="eyebrow">02 / The sound</p>
+              <h2 id="music-title">Turn it <em>up.</em></h2>
+            </div>
+            <p>Three sides of the same restless spirit. Press play for a tiny, browser-made taste of our world.</p>
+          </div>
+          <div class="sound-grid">
+            <article class="sound-card sound-card-dark" data-sound-card data-reveal>
+              <div class="sound-card-top"><span>01 / Lowdown</span><span>92 BPM</span></div>
+              <h3>Dirty<br>blues</h3>
+              <p>Slow-burning lines, bent notes, and a rhythm section that knows how to wait.</p>
+              <svg class="wave" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 24h10l6-8 7 17 8-28 8 36 8-22 7 9 8-4 8 14 8-32 8 40 8-25 7 11 8-5 8 18 8-36 8 42 8-21 7 8 8-3 8 12 8-25 8 31 8-16 7 6 8-2 8 8 8-14 8 20 8-9 7 3h10"></path>
+              </svg>
+              <button class="riff-button" type="button" data-riff="blues" aria-pressed="false">
+                <span class="riff-icon" aria-hidden="true"></span>
+                <span data-riff-label>Play a riff</span>
+                <span class="riff-time">0:08</span>
+              </button>
+            </article>
+            <article class="sound-card" data-sound-card data-reveal>
+              <div class="sound-card-top"><span>02 / Roadhouse</span><span>128 BPM</span></div>
+              <h3>Roadhouse<br>rock</h3>
+              <p>Far-flung chords, a heavy backbeat, and just enough danger to keep things interesting.</p>
+              <svg class="wave" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 24h8l6 12 7-30 8 40 8-34 7 20 8-8 8 22 8-40 8 44 8-28 7 14 8-6 8 26 8-42 8 48 8-31 7 17 8-7 8 29 8-45 8 50 8-34 7 19 8-8 8 24 8-36 8 42 8-22 7 10 8-4 8 12 8-18 8 24 8-10 7 4h8"></path>
+              </svg>
+              <button class="riff-button" type="button" data-riff="rock" aria-pressed="false">
+                <span class="riff-icon" aria-hidden="true"></span>
+                <span data-riff-label>Play a riff</span>
+                <span class="riff-time">0:06</span>
+              </button>
+            </article>
+            <article class="sound-card sound-card-rust" data-sound-card data-reveal>
+              <div class="sound-card-top"><span>03 / After hours</span><span>76 BPM</span></div>
+              <h3>Soulful<br>soul</h3>
+              <p>Smoky chords and a heartbeat groove for the quiet moment after the amps cool down.</p>
+              <svg class="wave" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 24h12l7-5 8 12 8-20 8 28 8-16 7 7 8-3 8 10 8-24 8 32 8-18 7 8 8-4 8 13 8-27 8 35 8-20 7 9 8-5 8 16 8-30 8 38 8-22 7 10 8-6 8 18 8-28 8 34 8-19 7 8 8-3 8 11 8-17 8 23 8-12 7 5h12"></path>
+              </svg>
+              <button class="riff-button" type="button" data-riff="soul" aria-pressed="false">
+                <span class="riff-icon" aria-hidden="true"></span>
+                <span data-riff-label>Play a riff</span>
+                <span class="riff-time">0:10</span>
+              </button>
+            </article>
+          </div>
+          <p class="audio-status" role="status" data-audio-status>Original synthesized teasers, not studio recordings. Sound on.</p>
+        </div>
+      </section>
+
+      <section class="shows section" id="shows" aria-labelledby="shows-title">
+        <div class="shows-heading" data-reveal>
+          <p class="eyebrow">03 / Live</p>
+          <h2 id="shows-title">Meet us in<br>the <em>crowd.</em></h2>
+          <p>The best part of a Rooster song is the moment it leaves the speakers and hits a room full of people.</p>
+        </div>
+        <div class="show-card" data-reveal>
+          <div class="show-card-top"><span>Next show</span><span class="show-status"><i></i> Date TBA</span></div>
+          <p class="show-date">SOON<span>／</span>SOON</p>
+          <h3>Something loud<br>is coming.</h3>
+          <p>New dates are being tuned up. Check back soon, or get in touch to put Rooster on your stage.</p>
+          <a class="button button-light" href="#booking">Ask about a show <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="live-list" data-reveal>
+          <article>
+            <span>01</span>
+            <div><h3>Clubs & theaters</h3><p>Close enough to feel every string bend.</p></div>
+          </article>
+          <article>
+            <span>02</span>
+            <div><h3>Festivals</h3><p>Big hooks for open fields and late nights.</p></div>
+          </article>
+          <article>
+            <span>03</span>
+            <div><h3>Private events</h3><p>Live music with a little more bite.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="manifesto" aria-label="The Rooster manifesto">
+        <div class="manifesto-inner" data-reveal>
+          <img src="assets/rooster-mark.svg" alt="" width="72" height="72">
+          <p>Good music doesn’t ask<br>for attention. <em>It takes it.</em></p>
+          <span>The Rooster manifesto</span>
+        </div>
+      </section>
+
+      <section class="booking" id="booking" aria-labelledby="booking-title">
+        <div class="booking-inner section">
+          <div class="booking-copy" data-reveal>
+            <p class="eyebrow">04 / Booking & contact</p>
+            <h2 id="booking-title">Let’s make<br>some <em>noise.</em></h2>
+            <p>For live shows, festivals, press, or a beautifully bad idea—we want to hear it.</p>
+            <a class="booking-email" href="mailto:booking@rooster.example">booking@rooster.example <span aria-hidden="true">↗</span></a>
+            <p class="booking-demo">Demo inbox: replace it with the band’s real address before launch.</p>
+          </div>
+          <form class="booking-form" data-booking-form data-reveal>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@venue.com" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inquiry">What’s on your mind?</label>
+              <select id="inquiry" name="inquiry">
+                <option>Live show</option>
+                <option>Festival</option>
+                <option>Private event</option>
+                <option>Press & collaboration</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Tell us everything</label>
+              <textarea id="message" name="message" rows="4" placeholder="Date, city, venue, and your brilliant plan…" required></textarea>
+            </div>
+            <button class="button button-dark" type="submit">Create booking email <span aria-hidden="true">↗</span></button>
+            <p class="form-status" role="status" data-form-status>This opens your email app. No data is stored or sent by this site.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="#top" aria-label="Rooster home">
+          <img class="brand-mark" src="assets/rooster-mark.svg" alt="" width="56" height="56">
+          <span class="brand-type"><span class="brand-name">Rooster</span><span class="brand-tag">Blues & rock</span></span>
+        </a>
+        <p>Raw soul.<br>Loud heart.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About</a>
+          <a href="#music">Sound</a>
+          <a href="#shows">Live</a>
+          <a href="#booking">Booking</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> Rooster. All rights reserved.</span>
+        <span>Blues & rock, turned up loud.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
