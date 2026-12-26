@@ -94,3 +94,46 @@ test('includes mobile breakpoints and reduced-motion support', () => {
   assert.match(css, /\.skip-link:focus/);
   assert.match(css, /:focus-visible/);
 });
+
+test('uses the logo-inspired palette, typography, and component hooks', () => {
+  for (const token of ['--gold: #d9a521', '--denim: #33517a', '--crimson: #b3252b', '--silver: #c8cdd4']) {
+    assert.ok(css.includes(token), token);
+  }
+  assert.match(css, /Alfa Slab One/);
+  assert.match(css, /Barlow Condensed/);
+  assert.doesNotMatch(css, /Oswald|--orange|--rust|--sage/);
+  assert.match(html, /sound-card sound-card-denim/);
+  assert.match(html, /class="manifesto-caption"/);
+});
+
+test('key text color pairs meet WCAG AA contrast', () => {
+  function luminance(color) {
+    const channels = [1, 3, 5].map((index) => parseInt(color.slice(index, index + 2), 16) / 255);
+    const linear = channels.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  }
+
+  function contrast(foreground, background) {
+    const [lighter, darker] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
+  const pairs = [
+    ['cream on ink', '#f5efe0', '#1c1c1e'],
+    ['muted on ink', '#b8bcc2', '#1c1c1e'],
+    ['amber on ink', '#f5b301', '#1c1c1e'],
+    ['ink on amber', '#1c1c1e', '#f5b301'],
+    ['cream on denim', '#f5efe0', '#33517a'],
+    ['cream-deep on denim', '#d8d0bd', '#33517a'],
+    ['light gold on denim', '#ffd25a', '#33517a'],
+    ['cream on crimson', '#f5efe0', '#b3252b'],
+    ['ink on silver', '#1c1c1e', '#c8cdd4'],
+    ['crimson-dark on cream', '#8f1f25', '#f5efe0'],
+    ['denim on cream', '#33517a', '#f5efe0'],
+    ['status gray on cream', '#5c6670', '#f5efe0']
+  ];
+
+  pairs.forEach(([name, foreground, background]) => {
+    assert.ok(contrast(foreground, background) >= 4.5, `${name} has insufficient contrast`);
+  });
+});
