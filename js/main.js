@@ -1,7 +1,28 @@
 import { buildBookingMailto } from './booking.js';
+import { siteContent } from './content.js';
 import { scheduleRiff } from './riffs.js';
 
 document.documentElement.classList.add('js');
+
+function getContentValue(path) {
+  return path.split('.').reduce((value, key) => value?.[key], siteContent);
+}
+
+document.querySelectorAll('[data-content]').forEach((element) => {
+  const value = getContentValue(element.dataset.content);
+  if (typeof value === 'string') {
+    element.textContent = value;
+  }
+});
+
+document.querySelectorAll('[data-content-alt]').forEach((element) => {
+  const value = getContentValue(element.dataset.contentAlt);
+  if (typeof value === 'string') {
+    element.setAttribute('alt', value);
+  }
+});
+
+document.querySelector('[data-booking-email]').href = `mailto:${siteContent.contact.email}`;
 
 const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');

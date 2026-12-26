@@ -1,4 +1,6 @@
-export const BOOKING_EMAIL = 'booking@rooster.example';
+import { siteContent } from './content.js';
+
+export const BOOKING_EMAIL = siteContent.contact.email;
 
 export function buildBookingMailto({ name, email, inquiry, message }) {
   const cleanName = name.trim();

@@ -2,10 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { BOOKING_EMAIL } from '../js/booking.js';
+import { siteContent } from '../js/content.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+
+function getContentValue(path) {
+  return path.split('.').reduce((value, key) => value?.[key], siteContent);
+}
 
 test('has one main landmark, one h1, and a named navigation', () => {
   assert.equal((html.match(/<main\b/g) || []).length, 1);
@@ -32,6 +37,28 @@ test('all local scripts, styles, and images exist', () => {
   assert.ok(references.length > 0);
   references.forEach((reference) => {
     assert.ok(existsSync(new URL(`../${reference}`, import.meta.url)), `Missing local file: ${reference}`);
+  });
+});
+
+test('uses the uploaded logo and extracted brand text', () => {
+  const logoReferences = html.match(/assets\/rooster-logo\.png/g) || [];
+
+  assert.ok(logoReferences.length >= 3);
+  assert.ok(existsSync(new URL('../assets/rooster-logo.png', import.meta.url)));
+  assert.equal(siteContent.brand.name, 'ROOSTER');
+  assert.equal(siteContent.brand.tagline, 'BLUES & ROCK');
+});
+
+test('every content and alternative-text binding resolves to nonempty text', () => {
+  const bindings = [...html.matchAll(/data-content="([^"]+)"/g)].map((match) => match[1]);
+  const altBindings = [...html.matchAll(/data-content-alt="([^"]+)"/g)].map((match) => match[1]);
+
+  assert.ok(bindings.length >= 30);
+  assert.ok(altBindings.length >= 1);
+  [...bindings, ...altBindings].forEach((path) => {
+    const value = getContentValue(path);
+    assert.equal(typeof value, 'string', `Missing content: ${path}`);
+    assert.ok(value.trim(), `Empty content: ${path}`);
   });
 });
 
