@@ -22,6 +22,13 @@ document.querySelectorAll('[data-content-alt]').forEach((element) => {
   }
 });
 
+document.querySelectorAll('[data-content-href]').forEach((element) => {
+  const value = getContentValue(element.dataset.contentHref);
+  if (typeof value === 'string') {
+    element.setAttribute('href', value);
+  }
+});
+
 document.querySelector('[data-booking-email]').href = `mailto:${siteContent.contact.email}`;
 
 const header = document.querySelector('[data-header]');

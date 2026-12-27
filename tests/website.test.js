@@ -7,6 +7,7 @@ import { siteContent } from '../js/content.js';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+const contentSource = readFileSync(new URL('../js/content.js', import.meta.url), 'utf8');
 
 function getContentValue(path) {
   return path.split('.').reduce((value, key) => value?.[key], siteContent);
@@ -30,7 +31,7 @@ test('all fragment links resolve to unique IDs', () => {
 });
 
 test('all local scripts, styles, and images exist', () => {
-  const references = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
+  const references = [...html.matchAll(/\s(?:src|href)="([^"]+)"/g)]
     .map((match) => match[1])
     .filter((reference) => !reference.startsWith('#') && !reference.startsWith('mailto:') && !reference.startsWith('http'));
 
@@ -60,6 +61,32 @@ test('every content and alternative-text binding resolves to nonempty text', () 
     assert.equal(typeof value, 'string', `Missing content: ${path}`);
     assert.ok(value.trim(), `Empty content: ${path}`);
   });
+});
+
+test('content-driven source links resolve and open safely', () => {
+  const bindings = [...html.matchAll(/data-content-href="([^"]+)"/g)].map((match) => match[1]);
+  const links = html.match(/<a\b[^>]*data-content-href[^>]*>/g) || [];
+
+  assert.ok(bindings.length >= 3);
+  assert.equal(links.length, bindings.length);
+  bindings.forEach((path) => {
+    const value = getContentValue(path);
+    assert.equal(typeof value, 'string', `Missing link content: ${path}`);
+    assert.match(value, /^https:\/\//, `Unsafe link content: ${path}`);
+  });
+  links.forEach((link) => {
+    assert.match(link, /target="_blank"/);
+    assert.match(link, /rel="noopener noreferrer"/);
+  });
+});
+
+test('unconfirmed phone details and event years are not published', () => {
+  const phonePattern = /\+31\s*6\s*\d{8}|06\s*\d{8}/;
+  assert.doesNotMatch(html, phonePattern);
+  assert.doesNotMatch(contentSource, phonePattern);
+  assert.match(siteContent.shows.events.heerlen.details, /year not listed/);
+  assert.match(siteContent.shows.events.burcht.details, /year not listed/);
+  assert.match(siteContent.shows.status, /years to confirm/);
 });
 
 test('images have alternative text and form labels resolve', () => {

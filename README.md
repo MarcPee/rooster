@@ -19,7 +19,10 @@ Open `js/content.js` in a text editor. Change the text between the single quotes
 - `brand` controls the ROOSTER name, BLUES & ROCK tagline, and logo alternative text.
 - `hero`, `about`, `music`, `shows`, `manifesto`, `booking`, and `footer` control the main website copy.
 - `contact.email` controls both the visible booking address and the address used by the booking form.
-- `shows.status` and `shows.cardDescription` are the places to add confirmed show information.
+- `shows.events` controls the found event details, booking copy, and source labels. Event years remain marked as “year not listed” until they are confirmed.
+- `sources` controls the Cultuurhuis Heerlen and public Facebook source URLs.
+
+Online content is curated for accuracy and relevance. Results about other bands with similar names are excluded. No phone number or third-party photos are published without explicit permission.
 
 To change the logo, replace `assets/rooster-logo.png` with a new image using the same filename. The current image is 776 × 950 pixels with transparency.
 
@@ -38,12 +41,12 @@ npm test
 npm run check
 ```
 
-The tests cover local assets, content bindings, fragment links, accessibility basics, theme colors, WCAG AA contrast, booking-email generation, and audio scheduling.
+The tests cover local assets, content bindings, source-link safety, fragment links, accessibility basics, theme colors, WCAG AA contrast, booking-email generation, and audio scheduling.
 
 ## Customize before launch
 
 - Replace the demo `booking@rooster.example` address through `contact.email` in `js/content.js`.
-- Add confirmed tour dates through the `shows` content; the current show card is intentionally marked TBA.
+- Add confirmed tour dates through the `shows` content; found events remain marked “year not listed” until their years are confirmed.
 - Replace the synthesized riff previews with licensed recordings when audio is available.
 - Review the band copy, logo, and contact details before publishing.
 

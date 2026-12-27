@@ -5,46 +5,66 @@ export const siteContent = {
     logoAlt: 'Rooster Blues & Rock logo featuring a cartoon rooster with a guitar and microphone'
   },
   hero: {
-    eyebrow: 'Independent blues & rock',
+    eyebrow: 'Blues & rock cover band',
     titleLine1: 'Blues in',
     titleLine2: 'our',
     titleAccent1: 'veins.',
     titleLine3: 'Rock in',
     titleLine4: 'our',
     titleAccent2: 'roar.',
-    intro: 'Gritty guitars. Deep grooves. Songs with dirt under their fingernails and fire in their belly.'
+    intro: 'Old and modern classics. Gritty guitars. Deep grooves. A celebration of blues and rock.'
   },
   about: {
     title: 'Not just heard.',
     titleAccent: 'Felt.',
-    lead: 'Rooster is blues and rock with the volume knob broken off.',
-    paragraph1: 'We take the aching heart of the blues and the swagger of rock ’n’ roll, then push both until they howl. Expect rough-edged rhythms, soulful hooks, and a live show that leaves no one standing still.',
-    paragraph2: 'No polish for polish’s sake. Just honest songs, played like they mean it.'
+    lead: 'Rooster is a cover band combining the soul of blues with the raw edge of rock.',
+    paragraph1: 'We share our love and passion for music with other people. Every performance is a celebration of blues and rock!',
+    paragraph2: 'From the gritty tones of ZZ Top to the soulful sounds of Wilson Pickett, from Sonny Boy Williamson to Zappa and the unforgettable Herman Brood, Rooster brings a mix of old and modern classics to the stage.',
+    sourceLabel: 'Source: Cultuurhuis Heerlen'
   },
   music: {
     title: 'Turn it',
     titleAccent: 'up.',
-    intro: 'Three sides of the same restless spirit. Press play for a tiny, browser-made taste of our world.',
-    bluesTitle: 'Dirty blues',
-    bluesDescription: 'Slow-burning lines, bent notes, and a rhythm section that knows how to wait.',
-    rockTitle: 'Roadhouse rock',
-    rockDescription: 'Far-flung chords, a heavy backbeat, and just enough danger to keep things interesting.',
-    soulTitle: 'Soulful soul',
-    soulDescription: 'Smoky chords and a heartbeat groove for the quiet moment after the amps cool down.'
+    intro: 'Our sets mix old and modern classics. Press play for an original, browser-made riff inspired by our sound.',
+    bluesTitle: 'Blues legends',
+    bluesDescription: 'Sonny Boy Williamson and Wilson Pickett inspire the soulful side of our sets.',
+    rockTitle: 'Rock classics',
+    rockDescription: 'ZZ Top, Zappa and Herman Brood bring the raw energy and timeless rock.',
+    soulTitle: 'Old & modern',
+    soulDescription: 'A mix of classic and modern songs that takes the audience on a musical journey.'
   },
   shows: {
     titleLine1: 'Meet us in',
     titleLine2: 'the',
     titleAccent: 'crowd.',
-    intro: 'The best part of a Rooster song is the moment it leaves the speakers and hits a room full of people.',
-    status: 'Date TBA',
-    cardTitle: 'Something loud is coming.',
-    cardDescription: 'New dates are being tuned up. Check back soon, or get in touch to put Rooster on your stage.'
+    intro: 'From blues and rock legends to old and modern classics, every Rooster show is a celebration.',
+    cardLabel: 'Found shows',
+    status: 'Source dates • years to confirm',
+    date: 'LIVE／LIVE',
+    cardTitle: 'Our music, live on stage.',
+    cardDescription: 'Public sources list appearances at Cultuurhuis Heerlen and De Burcht in Brunssum. Event years are not listed; new dates are being confirmed.',
+    events: {
+      heerlen: {
+        title: 'Cultuurhuis Heerlen',
+        details: 'Friday 13 March • 20:30 • with Billy & The Beavers • €9.75 online / €11.50 at the door • year not listed',
+        sourceLabel: 'Cultuurhuis Heerlen source'
+      },
+      burcht: {
+        title: 'De Burcht Band Night',
+        details: 'Saturday 29 March • 20:00 • free entry • Wieënweg 18, 6445 CE Brunssum • with Jams Bond, Sweet Chili & Long Hill Vintage Connection • year not listed',
+        sourceLabel: 'Public Facebook post source'
+      },
+      booking: {
+        title: 'Book Rooster',
+        details: 'Clubs, theaters, festivals and private events. New dates are being confirmed.',
+        linkLabel: 'Book the band'
+      }
+    }
   },
   manifesto: {
-    line1: 'Good music doesn’t ask',
-    line2: 'for attention.',
-    accent: 'It takes it.'
+    line1: 'We share our love',
+    line2: 'for music.',
+    accent: 'Every show is a celebration.'
   },
   booking: {
     titleLine1: 'Let’s make',
@@ -56,8 +76,12 @@ export const siteContent = {
   contact: {
     email: 'booking@rooster.example'
   },
+  sources: {
+    cultuurhuis: 'https://www.cultuurhuisheerlen.nl/programma/rooster-blues-rock-band-billy-and-the-beavers',
+    facebook: 'https://www.facebook.com/61555300747383'
+  },
   footer: {
-    line1: 'Raw soul.',
-    line2: 'Loud heart.'
+    line1: 'Blues & rock.',
+    line2: 'Old & modern classics.'
   }
 };

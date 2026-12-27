@@ -893,16 +893,11 @@ h2 em,
   margin-bottom: 1rem;
   color: transparent;
   font-family: var(--display);
-  font-size: clamp(4.5rem, 8vw, 7.5rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 1;
   -webkit-text-stroke: 1px var(--ink);
-}
-
-.show-date span {
-  color: var(--crimson-dark);
-  -webkit-text-stroke: 0;
 }
 
 .show-card h3 {
@@ -931,8 +926,9 @@ h2 em,
 .live-list article > span {
   padding-top: 0.35rem;
   color: var(--amber);
-  font-family: var(--display);
-  font-size: 0.8rem;
+  font-family: var(--condensed);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .live-list h3 {
@@ -945,6 +941,31 @@ h2 em,
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.event-source {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  border-bottom: 1px solid rgb(245 239 224 / 35%);
+  color: var(--amber);
+  font-family: var(--condensed);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-source:hover {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.about-source {
+  display: flex;
+  width: fit-content;
+  margin-top: 1rem;
 }
 
 .manifesto {
