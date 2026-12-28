@@ -2,6 +2,7 @@ export const siteContent = {
   brand: {
     name: 'ROOSTER',
     tagline: 'BLUES & ROCK',
+    logoAlt: 'Rooster Blues & Rock Band logo',
   },
   hero: {
     eyebrow: 'Blues & rock cover band',

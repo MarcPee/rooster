@@ -42,21 +42,24 @@ test('all local scripts, styles, and images exist', () => {
   });
 });
 
-test('keeps the uploaded logo in the header and footer', () => {
+test('keeps the uploaded logo in the header, hero, and footer', () => {
   const logoReferences = html.match(/assets\/rooster-logo\.png/g) || [];
 
-  assert.ok(logoReferences.length >= 2);
+  assert.ok(logoReferences.length >= 3);
   assert.ok(existsSync(new URL('../assets/rooster-logo.png', import.meta.url)));
-  assert.doesNotMatch(html, /hero-logo|hero-art/);
+  assert.match(html, /class="hero-logo"/);
+  assert.doesNotMatch(html, /hero-art/);
   assert.equal(siteContent.brand.name, 'ROOSTER');
   assert.equal(siteContent.brand.tagline, 'BLUES & ROCK');
 });
 
-test('every content binding resolves to nonempty text', () => {
+test('every content and alternative-text binding resolves to nonempty text', () => {
   const bindings = [...html.matchAll(/data-content="([^"]+)"/g)].map((match) => match[1]);
+  const altBindings = [...html.matchAll(/data-content-alt="([^"]+)"/g)].map((match) => match[1]);
 
   assert.ok(bindings.length >= 30);
-  bindings.forEach((path) => {
+  assert.ok(altBindings.length >= 1);
+  [...bindings, ...altBindings].forEach((path) => {
     const value = getContentValue(path);
     assert.equal(typeof value, 'string', `Missing content: ${path}`);
     assert.ok(value.trim(), `Empty content: ${path}`);
@@ -94,7 +97,7 @@ test('images have alternative text and form labels resolve', () => {
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
   const labels = [...html.matchAll(/<label for="([^"]+)"/g)].map((match) => match[1]);
 
-  assert.ok(images.length >= 3);
+  assert.ok(images.length >= 4);
   images.forEach((image) => assert.match(image, /\balt="[^"]*"/));
   assert.ok(labels.length >= 4);
   labels.forEach((label) => assert.ok(ids.has(label), `Missing field: ${label}`));
@@ -122,8 +125,8 @@ test('includes mobile breakpoints and reduced-motion support', () => {
   assert.match(css, /:focus-visible/);
 });
 
-test('uses the photographic dark blues-rock theme and retains the logo', () => {
-  for (const token of ['--ink: #05070a', '--denim: #111c2a', '--electric: #6f8fae', '--amber: #a87b2a', '--crimson: #8f1f2d']) {
+test('uses full-site smoke, a full-hero photograph, and the returned hero logo', () => {
+  for (const token of ['--ink: #05070a', '--cream: #b7c0ca', '--muted: #7f8996', '--denim: #111c2a', '--electric: #6f8fae', '--amber: #a87b2a', '--crimson: #8f1f2d']) {
     assert.ok(css.includes(token), token);
   }
   assert.match(css, /Anton/);
@@ -136,8 +139,11 @@ test('uses the photographic dark blues-rock theme and retains the logo', () => {
   assert.ok(photoReferences.length >= 1);
   assert.ok(existsSync(new URL('../assets/blues-rock-guitar.jpg', import.meta.url)));
   assert.match(html, /class="hero-photo"/);
-  assert.doesNotMatch(html, /guitar-silhouette|hero-logo|hero-art|manifesto-guitar/);
-  assert.doesNotMatch(css, /guitar-silhouette|hero-logo|hero-art|hero-stamp|manifesto-guitar|manifesto img/);
+  assert.match(css, /\.hero-photo\s*\{[^}]*inset: 0;[^}]*width: 100%;/s);
+  assert.match(css, /body::after\s*\{[^}]*position: fixed;[^}]*url\('assets\/blues-rock-guitar\.jpg'\)/s);
+  assert.match(css, /\.hero-logo\s*\{[^}]*grid-column: 2;[^}]*grid-row: 1;/s);
+  assert.doesNotMatch(html, /guitar-silhouette|hero-art|manifesto-guitar/);
+  assert.doesNotMatch(css, /guitar-silhouette|hero-art|hero-stamp|manifesto-guitar|manifesto img/);
   assert.doesNotMatch(favicon, /<path|<circle|#F5B301|#B3252B|#F5EFE0/);
   assert.match(favicon, />R<\/text>/);
   assert.equal(siteContent.photo.credit, 'Photo: Andre Moura / Pexels');
@@ -157,20 +163,21 @@ test('key text color pairs meet WCAG AA contrast', () => {
   }
 
   const pairs = [
-    ['cream on ink', '#e5e7eb', '#05070a'],
-    ['muted on ink', '#8b95a3', '#05070a'],
-    ['muted on surface', '#8b95a3', '#0d1117'],
+    ['cream on ink', '#b7c0ca', '#05070a'],
+    ['muted on ink', '#7f8996', '#05070a'],
+    ['muted on surface', '#7f8996', '#0d1117'],
+    ['muted on denim', '#7f8996', '#111c2a'],
     ['amber on ink', '#a87b2a', '#05070a'],
     ['steel on ink', '#6f8fae', '#05070a'],
     ['steel on surface', '#6f8fae', '#0d1117'],
     ['steel on denim', '#6f8fae', '#111c2a'],
-    ['cream on denim', '#e5e7eb', '#111c2a'],
-    ['cream-deep on denim', '#b0b7c3', '#111c2a'],
-    ['light gold on denim', '#c5a15a', '#111c2a'],
-    ['cream on crimson', '#e5e7eb', '#8f1f2d'],
-    ['cream on crimson-dark', '#e5e7eb', '#4f141c'],
-    ['light gold on crimson-dark', '#c5a15a', '#4f141c'],
-    ['ink on silver', '#05070a', '#c8cdd4']
+    ['cream on denim', '#b7c0ca', '#111c2a'],
+    ['cream-deep on denim', '#98a2ae', '#111c2a'],
+    ['light gold on denim', '#ab8e55', '#111c2a'],
+    ['cream on crimson', '#b7c0ca', '#8f1f2d'],
+    ['cream on crimson-dark', '#b7c0ca', '#4f141c'],
+    ['light gold on crimson-dark', '#ab8e55', '#4f141c'],
+    ['ink on silver', '#05070a', '#aeb7c0']
   ];
 
   pairs.forEach(([name, foreground, background]) => {

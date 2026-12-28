@@ -3,15 +3,15 @@
 :root {
   --ink: #05070a;
   --ink-soft: #0d1117;
-  --cream: #e5e7eb;
-  --cream-deep: #b0b7c3;
+  --cream: #b7c0ca;
+  --cream-deep: #98a2ae;
   --amber: #a87b2a;
   --crimson: #8f1f2d;
   --crimson-dark: #4f141c;
-  --silver: #c8cdd4;
-  --muted: #8b95a3;
+  --silver: #aeb7c0;
+  --muted: #7f8996;
   --gold: #8f6b2f;
-  --gold-light: #c5a15a;
+  --gold-light: #ab8e55;
   --gold-dark: #4a3b22;
   --denim: #111c2a;
   --denim-dark: #0a111b;
@@ -35,6 +35,8 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   overflow-x: hidden;
   background: var(--ink);
@@ -53,6 +55,29 @@ body::before {
   pointer-events: none;
   content: '';
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+}
+
+body::after {
+  position: fixed;
+  z-index: 0;
+  inset: -12%;
+  background-image:
+    radial-gradient(ellipse at 18% 28%, rgb(111 143 174 / 20%), transparent 48%),
+    radial-gradient(ellipse at 82% 72%, rgb(174 183 192 / 14%), transparent 44%),
+    url('assets/blues-rock-guitar.jpg');
+  background-position: center, center, 50% 100%;
+  background-size: cover, cover, 135% auto;
+  filter: blur(42px) grayscale(0.35) brightness(0.55) saturate(0.55);
+  opacity: 0.2;
+  transform: scale(1.08);
+  pointer-events: none;
+  content: '';
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 ::selection {
@@ -160,7 +185,7 @@ h2 em,
 
 .site-header.is-scrolled,
 .site-header:has(.site-nav.is-open) {
-  border-color: rgb(229 231 235 / 14%);
+  border-color: rgb(183 192 202 / 14%);
   background: rgb(5 7 10 / 92%);
   backdrop-filter: blur(16px);
 }
@@ -251,7 +276,7 @@ h2 em,
   padding: 0.8rem 1.1rem;
   align-items: center;
   gap: 1.5rem;
-  border: 2px solid rgb(229 231 235 / 45%);
+  border: 2px solid rgb(183 192 202 / 45%);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -302,12 +327,11 @@ h2 em,
 .hero {
   position: relative;
   isolation: isolate;
-  background: var(--ink);
   display: grid;
-  width: min(92%, 1440px);
+  width: 100%;
   min-height: 100svh;
   margin-inline: auto;
-  padding: clamp(9rem, 15vh, 11rem) 0 2rem;
+  padding: clamp(9rem, 15vh, 11rem) max(4vw, calc((100vw - 1440px) / 2)) 2rem;
   grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
   align-items: center;
   gap: 2rem;
@@ -315,17 +339,14 @@ h2 em,
 
 .hero::before {
   position: absolute;
-  z-index: -2;
-  top: -10%;
-  right: -20%;
-  width: 80vw;
-  height: 80vw;
-  border-radius: 50%;
+  z-index: 0;
+  inset: -15%;
   background:
-    radial-gradient(circle at 60% 35%, rgb(111 143 174 / 14%), transparent 45%),
-    radial-gradient(circle at 35% 65%, rgb(39 75 109 / 22%), transparent 55%),
-    radial-gradient(circle at 75% 80%, rgb(143 31 45 / 12%), transparent 50%);
-  filter: blur(28px);
+    radial-gradient(ellipse at 60% 35%, rgb(111 143 174 / 18%), transparent 45%),
+    radial-gradient(ellipse at 35% 65%, rgb(39 75 109 / 24%), transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgb(143 31 45 / 14%), transparent 50%);
+  filter: blur(38px);
+  pointer-events: none;
   content: '';
 }
 
@@ -334,8 +355,8 @@ h2 em,
   z-index: 0;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--ink) 0%, rgb(5 7 10 / 88%) 38%, rgb(5 7 10 / 20%) 75%, var(--ink) 100%),
-    linear-gradient(180deg, transparent 50%, var(--ink) 100%);
+    linear-gradient(90deg, rgb(5 7 10 / 96%) 0%, rgb(5 7 10 / 82%) 38%, rgb(5 7 10 / 38%) 72%, rgb(5 7 10 / 62%) 100%),
+    linear-gradient(180deg, rgb(5 7 10 / 35%) 0%, transparent 35%, rgb(5 7 10 / 88%) 100%);
   pointer-events: none;
   content: '';
 }
@@ -415,7 +436,7 @@ h2 em,
 
 .button-primary {
   background: var(--crimson);
-  color: #e5e7eb;
+  color: var(--cream);
 }
 
 .button-primary:hover {
@@ -449,7 +470,7 @@ h2 em,
   padding-block: 0.5rem;
   align-items: center;
   gap: 1rem;
-  border-bottom: 1px solid rgb(229 231 235 / 40%);
+  border-bottom: 1px solid rgb(183 192 202 / 40%);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -465,21 +486,37 @@ h2 em,
 .hero-photo {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 auto;
-  width: 65%;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 32%;
-  filter: grayscale(0.15) contrast(1.2) brightness(0.72) saturate(0.7);
-  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 45%, transparent 100%);
+  object-position: 50% 42%;
+  filter: grayscale(0.2) contrast(1.15) brightness(0.62) saturate(0.65);
   pointer-events: none;
 }
 
 .hero-copy,
+.hero-logo,
 .hero-foot {
   position: relative;
   z-index: 1;
+}
+
+.hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.hero-logo {
+  width: min(88%, 28rem);
+  height: auto;
+  max-height: 34rem;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  object-fit: contain;
+  filter: drop-shadow(0 1.5rem 1.5rem rgb(0 0 0 / 65%));
+  opacity: 0.88;
 }
 
 .photo-credit {
@@ -498,6 +535,7 @@ h2 em,
 .hero-foot {
   display: flex;
   grid-column: 1 / -1;
+  grid-row: 2;
   align-items: center;
   gap: 1rem;
   color: var(--muted);
@@ -515,8 +553,8 @@ h2 em,
 
 .marquee {
   overflow: hidden;
-  border-block: 1px solid rgb(200 205 212 / 18%);
-  background: var(--ink-soft);
+  border-block: 1px solid rgb(174 183 192 / 18%);
+  background: rgb(13 17 23 / 90%);
   color: var(--cream-deep);
 }
 
@@ -593,7 +631,7 @@ h2 em,
   display: grid;
   grid-column: 1 / -1;
   margin-top: 2rem;
-  border-top: 1px solid rgb(229 231 235 / 18%);
+  border-top: 1px solid rgb(183 192 202 / 18%);
   grid-template-columns: repeat(3, 1fr);
 }
 
@@ -626,7 +664,7 @@ h2 em,
 }
 
 .music {
-  background: var(--ink-soft);
+  background: rgb(13 17 23 / 90%);
   color: var(--cream);
 }
 
@@ -669,7 +707,7 @@ h2 em,
   min-height: 31rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
   flex-direction: column;
-  border: 2px solid rgb(200 205 212 / 20%);
+  border: 2px solid rgb(174 183 192 / 20%);
   background: rgb(13 17 23 / 75%);
   box-shadow: 6px 6px 0 rgb(0 0 0 / 35%);
   color: var(--cream);
@@ -683,13 +721,13 @@ h2 em,
 
 .sound-card-dark {
   border-color: var(--blue);
-  background: var(--ink);
+  background: rgb(5 7 10 / 92%);
   color: var(--cream);
 }
 
 .sound-card-denim {
   border-color: var(--electric);
-  background: var(--denim);
+  background: rgb(17 28 42 / 90%);
   color: var(--cream);
 }
 
@@ -753,7 +791,7 @@ h2 em,
   width: 100%;
   padding: 1rem 0 0;
   border: 0;
-  border-top: 1px solid rgb(200 205 212 / 25%);
+  border-top: 1px solid rgb(174 183 192 / 25%);
   align-items: center;
   background: transparent;
   grid-template-columns: auto 1fr auto;
@@ -768,7 +806,7 @@ h2 em,
 
 .sound-card-dark .riff-button,
 .sound-card-denim .riff-button {
-  border-color: rgb(229 231 235 / 25%);
+  border-color: rgb(183 192 202 / 25%);
 }
 
 .riff-button:disabled {
@@ -836,7 +874,7 @@ h2 em,
 .show-card {
   padding: clamp(2rem, 4vw, 3.5rem);
   border: 2px solid var(--electric);
-  background: var(--denim);
+  background: rgb(17 28 42 / 90%);
   box-shadow: 8px 8px 0 rgb(0 0 0 / 55%);
   color: var(--cream);
 }
@@ -888,14 +926,14 @@ h2 em,
 }
 
 .live-list {
-  border-bottom: 1px solid rgb(229 231 235 / 18%);
+  border-bottom: 1px solid rgb(183 192 202 / 18%);
 }
 
 .live-list article {
   display: grid;
   min-height: 9.5rem;
   padding-block: 2rem;
-  border-top: 1px solid rgb(229 231 235 / 18%);
+  border-top: 1px solid rgb(183 192 202 / 18%);
   grid-template-columns: 3rem 1fr;
   gap: 1rem;
 }
@@ -925,7 +963,7 @@ h2 em,
   margin-top: 0.75rem;
   align-items: center;
   gap: 0.45rem;
-  border-bottom: 1px solid rgb(229 231 235 / 35%);
+  border-bottom: 1px solid rgb(183 192 202 / 35%);
   color: var(--electric);
   font-family: var(--condensed);
   font-size: 0.85rem;
@@ -947,8 +985,8 @@ h2 em,
 
 .manifesto {
   padding: clamp(4rem, 8vw, 7rem) 5vw;
-  border-block: 1px solid rgb(200 205 212 / 18%);
-  background: var(--ink-soft);
+  border-block: 1px solid rgb(174 183 192 / 18%);
+  background: rgb(13 17 23 / 90%);
   color: var(--cream);
   text-align: center;
 }
@@ -982,7 +1020,7 @@ h2 em,
 }
 
 .booking {
-  background: var(--denim);
+  background: rgb(17 28 42 / 90%);
 }
 
 .booking-inner {
@@ -1015,7 +1053,7 @@ h2 em,
   padding-bottom: 0.35rem;
   align-items: center;
   gap: 1rem;
-  border-bottom: 1px solid rgb(229 231 235 / 45%);
+  border-bottom: 1px solid rgb(183 192 202 / 45%);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -1030,7 +1068,7 @@ h2 em,
 .booking-form {
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 2px solid var(--electric);
-  background: var(--ink-soft);
+  background: rgb(13 17 23 / 90%);
   box-shadow: 8px 8px 0 rgb(0 0 0 / 45%);
   color: var(--cream);
 }
@@ -1060,7 +1098,7 @@ h2 em,
   width: 100%;
   padding: 0.75rem 0;
   border: 0;
-  border-bottom: 1px solid rgb(200 205 212 / 35%);
+  border-bottom: 1px solid rgb(174 183 192 / 35%);
   border-radius: 0;
   outline: 0;
   background: transparent;
@@ -1146,7 +1184,7 @@ h2 em,
 .footer-bottom {
   display: flex;
   padding-top: 1.5rem;
-  border-top: 1px solid rgb(229 231 235 / 15%);
+  border-top: 1px solid rgb(183 192 202 / 15%);
   justify-content: space-between;
   gap: 1rem;
 }
@@ -1197,19 +1235,35 @@ h2 em,
 
   .hero-copy {
     z-index: 3;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-logo {
+    width: min(64vw, 20rem);
+    max-height: 22rem;
+    margin-top: -1rem;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    opacity: 0.78;
+  }
+
+  .hero-foot {
+    grid-row: 3;
   }
 
   .hero-photo {
     width: 100%;
-    object-position: 52% 30%;
-    filter: grayscale(0.2) contrast(1.15) brightness(0.55) saturate(0.65);
-    -webkit-mask-image: none;
-    mask-image: none;
-    opacity: 0.42;
+    object-position: 52% 42%;
+    filter: grayscale(0.2) contrast(1.15) brightness(0.58) saturate(0.65);
+    opacity: 0.8;
   }
 
   .hero::after {
-    background: linear-gradient(180deg, rgb(5 7 10 / 65%), rgb(5 7 10 / 88%));
+    background:
+      linear-gradient(90deg, rgb(5 7 10 / 92%), rgb(5 7 10 / 62%)),
+      linear-gradient(180deg, rgb(5 7 10 / 45%), rgb(5 7 10 / 82%));
   }
 
   .hero h1 {
@@ -1287,7 +1341,7 @@ h2 em,
     display: flex;
     padding: 1.5rem 4.35vw 2rem;
     transform: translateY(-0.75rem);
-    border-bottom: 1px solid rgb(229 231 235 / 14%);
+    border-bottom: 1px solid rgb(183 192 202 / 14%);
     visibility: hidden;
     align-items: stretch;
     flex-direction: column;
@@ -1305,7 +1359,7 @@ h2 em,
 
   .site-nav > a:not(.nav-cta) {
     padding: 0.85rem 0;
-    border-bottom: 1px solid rgb(229 231 235 / 10%);
+    border-bottom: 1px solid rgb(183 192 202 / 10%);
   }
 
   .nav-cta {
@@ -1316,8 +1370,13 @@ h2 em,
 
 @media (max-width: 560px) {
   .hero {
-    width: 90%;
-    padding-top: 8rem;
+    width: 100%;
+    padding: 8rem 5vw 2rem;
+  }
+
+  .hero-logo {
+    width: min(72vw, 17rem);
+    max-height: 19rem;
   }
 
   .hero h1 {
@@ -1359,7 +1418,7 @@ h2 em,
 
   .about-values > div {
     padding-block: 1.5rem;
-    border-bottom: 1px solid rgb(229 231 235 / 12%);
+    border-bottom: 1px solid rgb(183 192 202 / 12%);
   }
 
   .music-heading h2 {
