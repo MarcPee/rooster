@@ -122,15 +122,21 @@ test('includes mobile breakpoints and reduced-motion support', () => {
   assert.match(css, /:focus-visible/);
 });
 
-test('uses the logo-inspired palette, typography, and component hooks', () => {
-  for (const token of ['--gold: #d9a521', '--denim: #33517a', '--crimson: #b3252b', '--silver: #c8cdd4']) {
+test('uses the dark blues-rock palette, typography, and original artwork', () => {
+  for (const token of ['--ink: #0b0e13', '--denim: #1b2c44', '--electric: #39c6f4', '--amber: #d69a2d', '--crimson: #b3252b']) {
     assert.ok(css.includes(token), token);
   }
-  assert.match(css, /Alfa Slab One/);
+  assert.match(css, /Anton/);
   assert.match(css, /Barlow Condensed/);
-  assert.doesNotMatch(css, /Oswald|--orange|--rust|--sage/);
+  assert.doesNotMatch(css, /Alfa Slab One|Oswald|--orange|--rust|--sage/);
   assert.match(html, /sound-card sound-card-denim/);
   assert.match(html, /class="manifesto-caption"/);
+
+  const guitarReferences = html.match(/assets\/guitar-silhouette\.svg/g) || [];
+  assert.ok(guitarReferences.length >= 2);
+  assert.ok(existsSync(new URL('../assets/guitar-silhouette.svg', import.meta.url)));
+  assert.match(html, /class="hero-guitar"/);
+  assert.match(html, /class="manifesto-guitar"/);
 });
 
 test('key text color pairs meet WCAG AA contrast', () => {
@@ -146,18 +152,21 @@ test('key text color pairs meet WCAG AA contrast', () => {
   }
 
   const pairs = [
-    ['cream on ink', '#f5efe0', '#1c1c1e'],
-    ['muted on ink', '#b8bcc2', '#1c1c1e'],
-    ['amber on ink', '#f5b301', '#1c1c1e'],
-    ['ink on amber', '#1c1c1e', '#f5b301'],
-    ['cream on denim', '#f5efe0', '#33517a'],
-    ['cream-deep on denim', '#d8d0bd', '#33517a'],
-    ['light gold on denim', '#ffd25a', '#33517a'],
-    ['cream on crimson', '#f5efe0', '#b3252b'],
-    ['ink on silver', '#1c1c1e', '#c8cdd4'],
-    ['crimson-dark on cream', '#8f1f25', '#f5efe0'],
-    ['denim on cream', '#33517a', '#f5efe0'],
-    ['status gray on cream', '#5c6670', '#f5efe0']
+    ['cream on ink', '#e9eef6', '#0b0e13'],
+    ['muted on ink', '#93a1b5', '#0b0e13'],
+    ['muted on surface', '#93a1b5', '#131924'],
+    ['amber on ink', '#d69a2d', '#0b0e13'],
+    ['ink on amber', '#0b0e13', '#d69a2d'],
+    ['cream on denim', '#e9eef6', '#1b2c44'],
+    ['cream-deep on denim', '#b8c2cc', '#1b2c44'],
+    ['light gold on denim', '#e0b45a', '#1b2c44'],
+    ['electric on ink', '#39c6f4', '#0b0e13'],
+    ['electric on surface', '#39c6f4', '#131924'],
+    ['cream on crimson', '#e9eef6', '#b3252b'],
+    ['cream on crimson-dark', '#e9eef6', '#7f1d25'],
+    ['light gold on crimson-dark', '#e0b45a', '#7f1d25'],
+    ['cream-deep on crimson-dark', '#b8c2cc', '#7f1d25'],
+    ['ink on silver', '#0b0e13', '#c8cdd4']
   ];
 
   pairs.forEach(([name, foreground, background]) => {

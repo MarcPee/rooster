@@ -1,6 +1,6 @@
 # Rooster
 
-A responsive static website for Rooster, a blues and rock band. It includes the uploaded Rooster logo, a logo-inspired gold, denim, crimson, and silver theme, central editable content, mobile navigation, synthesized riff previews, and a booking form that opens the visitor’s email app.
+A responsive static website for Rooster, a blues and rock band. It keeps the uploaded Rooster logo and adds a dark blues-rock theme with original guitar artwork, blue light effects, central editable content, mobile navigation, synthesized riff previews, and a booking form that opens the visitor’s email app.
 
 ## Run locally
 
@@ -28,7 +28,9 @@ To change the logo, replace `assets/rooster-logo.png` with a new image using the
 
 ## Edit the visual theme
 
-The colors and fonts are defined at the top of `styles.css`. The palette uses metallic gold, amber, denim blue, crimson, charcoal, silver, and hat brown from the logo. Headings use Alfa Slab One, labels use Barlow Condensed, and body copy uses DM Sans.
+The colors and fonts are defined at the top of `styles.css`. The dark blues-rock palette uses near-black surfaces, cool gray text, steel and cyan blue, muted amber, and deep crimson. Headings use Anton, labels use Barlow Condensed, and body copy uses DM Sans.
+
+The original guitar illustration is `assets/guitar-silhouette.svg`; no stock photos are required. The uploaded band logo remains in `assets/rooster-logo.png`.
 
 Change the CSS variables in `:root` to adjust the palette. Keep text contrast at or above 4.5:1 for normal-sized text; the automated tests check the key color pairs.
 
