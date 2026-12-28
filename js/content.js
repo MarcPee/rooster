@@ -2,7 +2,6 @@ export const siteContent = {
   brand: {
     name: 'ROOSTER',
     tagline: 'BLUES & ROCK',
-    logoAlt: 'Rooster Blues & Rock logo featuring a cartoon rooster with a guitar and microphone'
   },
   hero: {
     eyebrow: 'Blues & rock cover band',
@@ -79,6 +78,11 @@ export const siteContent = {
   sources: {
     cultuurhuis: 'https://www.cultuurhuisheerlen.nl/programma/rooster-blues-rock-band-billy-and-the-beavers',
     facebook: 'https://www.facebook.com/61555300747383'
+  },
+  photo: {
+    credit: 'Photo: Andre Moura / Pexels',
+    url: 'https://www.pexels.com/photo/close-up-shot-of-an-electric-guitar-6445429/',
+    license: 'https://www.pexels.com/license/'
   },
   footer: {
     line1: 'Blues & rock.',

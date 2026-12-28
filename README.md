@@ -1,6 +1,6 @@
 # Rooster
 
-A responsive static website for Rooster, a blues and rock band. It keeps the uploaded Rooster logo and adds a dark blues-rock theme with original guitar artwork, blue light effects, central editable content, mobile navigation, synthesized riff previews, and a booking form that opens the visitor’s email app.
+A responsive static website for Rooster, a blues and rock band. It keeps the uploaded Rooster logo in the header and footer and uses a licensed photographic hero with a dark blues-rock theme, central editable content, mobile navigation, synthesized riff previews, and a booking form that opens the visitor’s email app.
 
 ## Run locally
 
@@ -16,21 +16,22 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The server binds to loopbac
 
 Open `js/content.js` in a text editor. Change the text between the single quotes, save the file, and refresh the browser. Do not rename the keys or remove the quotes and commas.
 
-- `brand` controls the ROOSTER name, BLUES & ROCK tagline, and logo alternative text.
+- `brand` controls the ROOSTER name and BLUES & ROCK tagline.
 - `hero`, `about`, `music`, `shows`, `manifesto`, `booking`, and `footer` control the main website copy.
 - `contact.email` controls both the visible booking address and the address used by the booking form.
 - `shows.events` controls the found event details, booking copy, and source labels. Event years remain marked as “year not listed” until they are confirmed.
 - `sources` controls the Cultuurhuis Heerlen and public Facebook source URLs.
+- `photo` controls the hero photo credit and source URL.
 
-Online content is curated for accuracy and relevance. Results about other bands with similar names are excluded. No phone number or third-party photos are published without explicit permission.
+Online content is curated for accuracy and relevance. Results about other bands with similar names are excluded. No phone number or unlicensed third-party photos are published.
 
 To change the logo, replace `assets/rooster-logo.png` with a new image using the same filename. The current image is 776 × 950 pixels with transparency.
 
 ## Edit the visual theme
 
-The colors and fonts are defined at the top of `styles.css`. The dark blues-rock palette uses near-black surfaces, cool gray text, steel and cyan blue, muted amber, and deep crimson. Headings use Anton, labels use Barlow Condensed, and body copy uses DM Sans.
+The colors and fonts are defined at the top of `styles.css`. The photographic blues-rock theme uses near-black surfaces, cool gray text, muted steel blue, subdued amber, and deep crimson. Headings use Anton, labels use Barlow Condensed, and body copy uses DM Sans.
 
-The original guitar illustration is `assets/guitar-silhouette.svg`; no stock photos are required. The uploaded band logo remains in `assets/rooster-logo.png`.
+The hero photograph is `assets/blues-rock-guitar.jpg` by **Andre Moura**, downloaded from [Pexels](https://www.pexels.com/photo/close-up-shot-of-an-electric-guitar-6445429/) and used under the [Pexels license](https://www.pexels.com/license/). The image is cropped, darkened, and desaturated with CSS. Attribution is not required but is shown in the hero. The uploaded band logo remains in `assets/rooster-logo.png`, only in the header and footer. The favicon is a neutral typographic “R” rather than an additional cartoon character.
 
 Change the CSS variables in `:root` to adjust the palette. Keep text contrast at or above 4.5:1 for normal-sized text; the automated tests check the key color pairs.
 
