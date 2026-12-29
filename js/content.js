@@ -25,6 +25,19 @@ export const siteContent = {
     paragraph5: 'From the gritty tones of ZZ Top to the soulful sounds of Wilson Pickett, from Sonny Boy Williamson to Zappa and the unforgettable Herman Brood, Rooster brings a mix of old and modern classics to the stage.',
     sourceLabel: 'Source: Cultuurhuis Heerlen'
   },
+  gallery: {
+    eyebrow: '02 / Live in concert',
+    title: 'Live. Loud. Rooster.',
+    intro: 'A closer look at the band on stage: raw guitars, deep grooves and the energy of a live Rooster show.',
+    alt1: 'Rooster vocalist singing into a microphone under warm stage lights',
+    alt2: 'Rooster guitarist performing with a bassist behind him',
+    alt3: 'Rooster vocalist and guitarist performing together on stage',
+    alt4: 'Rooster guitarist playing a sunburst electric guitar',
+    alt5: 'Rooster bassist singing into a microphone on stage',
+    alt6: 'Rooster guitarist playing with his eyes closed',
+    alt7: 'Rooster guitarist and drummer performing live',
+    alt8: 'Close-up of a Rooster guitarist and drummer on stage'
+  },
   music: {
     title: 'Turn it',
     titleAccent: 'up.',

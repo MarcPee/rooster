@@ -638,6 +638,58 @@ h2 em,
   margin-top: 1rem;
 }
 
+.gallery-heading {
+  display: flex;
+  margin-bottom: 3rem;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.gallery-heading h2 {
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  letter-spacing: 0.01em;
+}
+
+.gallery-heading > p {
+  max-width: 25rem;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+.gallery-grid {
+  columns: 3 18rem;
+  column-gap: 1rem;
+}
+
+.gallery-item {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.45rem;
+  overflow: hidden;
+  break-inside: avoid;
+  border: 1px solid var(--electric);
+  outline: 1px solid rgb(201 184 162 / 22%);
+  outline-offset: -5px;
+  background: rgb(23 17 13 / 88%);
+  box-shadow: 5px 5px 0 rgb(0 0 0 / 45%);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  filter: saturate(0.82) contrast(1.08) brightness(0.86);
+  transition: filter 200ms ease, transform 200ms ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.015);
+  filter: saturate(1) contrast(1.05) brightness(1);
+}
+
 .music {
   background: rgb(23 17 13 / 84%);
   color: var(--cream);
@@ -1279,11 +1331,13 @@ html:not(.js) .audio-status {
     padding-top: 0;
   }
 
+  .gallery-heading,
   .music-heading,
   .shows-heading {
     display: block;
   }
 
+  .gallery-heading > p,
   .music-heading > p,
   .shows-heading > p {
     margin-top: 1.5rem;
@@ -1444,6 +1498,7 @@ html:not(.js) .audio-status {
   }
 
   .section-heading h2,
+  .gallery-heading h2,
   .shows-heading h2,
   .booking-copy h2 {
     font-size: clamp(2.5rem, 12vw, 4rem);
@@ -1525,6 +1580,7 @@ html:not(.js) .audio-status {
 
   .sound-card,
   .show-card,
+  .gallery-item,
   .booking-form {
     padding: 1.25rem;
     outline-offset: -5px;
@@ -1581,6 +1637,7 @@ html:not(.js) .audio-status {
 
   .sound-card,
   .show-card,
+  .gallery-item,
   .booking-form,
   .nav-cta {
     border-color: currentColor;
@@ -1607,6 +1664,7 @@ html:not(.js) .audio-status {
   .nav-cta,
   .sound-card,
   .show-card,
+  .gallery-item,
   .booking-form {
     border: 1px solid ButtonText;
     outline: 1px solid ButtonText;

@@ -18,6 +18,7 @@ Open `js/content.js` in a text editor. Change the text between the single quotes
 
 - `brand` controls the ROOSTER name, BLUES & ROCK tagline, and logo alternative text.
 - `hero`, `about`, `music`, `shows`, `manifesto`, `booking`, and `footer` control the main website copy. `about` contains the fluent English band story and verified musical influences.
+- `gallery` controls the live-gallery heading, introduction, and alternative text for all eight photos.
 - `contact.email` controls both the visible booking address and the address used by the booking form.
 - `shows.events` controls the found event details, booking copy, and source labels. Event years remain marked as “year not listed” until they are confirmed.
 - `sources` controls the Cultuurhuis Heerlen and public Facebook source URLs.
@@ -32,6 +33,10 @@ To change the logo, replace `assets/rooster-logo.png` with a new image using the
 The colors and fonts are defined at the top of `styles.css`. The rugged whiskey-label theme uses warm near-black surfaces, aged parchment text, copper and subdued whiskey accents, and deep crimson. Headings use Alfa Slab One, labels use Special Elite, and body copy uses Roboto Slab. Slightly rotated headings, double label borders, heavier grain, and animated smoke give the site a worn stage-poster character without copying a drinks brand’s logo.
 
 The hero photograph is `assets/blues-rock-guitar.jpg` by **Andre Moura**, downloaded from [Pexels](https://www.pexels.com/photo/close-up-shot-of-an-electric-guitar-6445429/) and used under the [Pexels license](https://www.pexels.com/license/). It covers the full hero and is reused as a blurred fixed smoke texture behind the site sections. The smoke drifts slowly and the existing reduced-motion rule stops the drift. The image is cropped, darkened, and desaturated with CSS. Attribution is not required but is shown in the hero. The uploaded band logo remains in `assets/rooster-logo.png`, in the header, on the right side of the hero, and in the footer. On narrow screens, the hero logo moves below the copy and aligns right. The favicon is a neutral typographic “R” rather than an additional cartoon character.
+
+## Live photo gallery
+
+Eight uploaded live photos appear in a responsive masonry gallery directly below About. The images in `assets/gallery/` are converted to WebP, limited to 1200 pixels on their longest side, and total approximately 1 MB. Their original aspect ratios are preserved, non-essential metadata is omitted, and native lazy loading and asynchronous decoding reduce the initial page load. Alternative text is centrally editable through `gallery` in `js/content.js`.
 
 Change the CSS variables in `:root` to adjust the palette. Keep text contrast at or above 4.5:1 for normal-sized text; the automated tests check the key color pairs.
 
@@ -48,7 +53,7 @@ npm test
 npm run check
 ```
 
-The tests cover local assets, content bindings, the English About translation, source-link safety, fragment links, responsive and browser-setting support, accessibility basics, theme colors, WCAG AA contrast, booking-email generation, and audio scheduling.
+The tests cover local assets, content bindings, the English About translation, the eight-photo live gallery, source-link safety, fragment links, responsive and browser-setting support, accessibility basics, theme colors, WCAG AA contrast, booking-email generation, and audio scheduling.
 
 ## Customize before launch
 

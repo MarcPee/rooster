@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { BOOKING_EMAIL } from '../js/booking.js';
 import { siteContent } from '../js/content.js';
 
@@ -98,6 +98,28 @@ test('removes the red divider and the complete About values block', () => {
   assert.doesNotMatch(css, /\.marquee|@keyframes marquee|\.about-values/);
 });
 
+test('includes eight optimized live photos in a responsive gallery below About', () => {
+  const galleryImages = [...html.matchAll(/<img src="(assets\/gallery\/rooster-live-\d{2}\.webp)"[^>]*>/g)];
+
+  assert.equal(galleryImages.length, 8);
+  assert.ok(html.indexOf('id="about"') < html.indexOf('id="photos"'));
+  assert.ok(html.indexOf('id="photos"') < html.indexOf('id="music"'));
+  assert.equal((html.match(/href="#photos"/g) || []).length, 2);
+  galleryImages.forEach((match, index) => {
+    const [tag, source] = match;
+    const fileUrl = new URL(`../${source}`, import.meta.url);
+    assert.ok(existsSync(fileUrl), `Missing gallery image: ${source}`);
+    assert.ok(statSync(fileUrl).size < 250000, `Gallery image is not optimized: ${source}`);
+    assert.match(tag, /loading="lazy"/);
+    assert.match(tag, /decoding="async"/);
+    assert.match(tag, /width="\d+" height="\d+"/);
+    assert.match(tag, new RegExp(`data-content-alt="gallery\\.alt${index + 1}"`));
+  });
+  assert.match(css, /\.gallery-grid\s*\{[^}]*columns: 3 18rem;/s);
+  assert.match(css, /\.gallery-item\s*\{[^}]*break-inside: avoid;/s);
+  assert.equal(siteContent.gallery.alt8, 'Close-up of a Rooster guitarist and drummer on stage');
+});
+
 test('content-driven source links resolve and open safely', () => {
   const bindings = [...html.matchAll(/data-content-href="([^"]+)"/g)].map((match) => match[1]);
   const links = html.match(/<a\b[^>]*data-content-href[^>]*>/g) || [];
@@ -129,7 +151,7 @@ test('images have alternative text and form labels resolve', () => {
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
   const labels = [...html.matchAll(/<label for="([^"]+)"/g)].map((match) => match[1]);
 
-  assert.ok(images.length >= 4);
+  assert.ok(images.length >= 12);
   images.forEach((image) => assert.match(image, /\balt="[^"]*"/));
   assert.ok(labels.length >= 4);
   labels.forEach((label) => assert.ok(ids.has(label), `Missing field: ${label}`));
