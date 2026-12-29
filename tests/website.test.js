@@ -93,12 +93,9 @@ test('merges the fluent English band story into About and removes the Dutch sect
   }
 });
 
-test('removes the red divider and the Grit, Groove, and Soul labels', () => {
-  assert.doesNotMatch(html, /class="marquee"|<strong>(?:Grit|Groove|Soul)<\/strong>/);
-  assert.doesNotMatch(css, /\.marquee|@keyframes marquee|\.about-values strong/);
-  assert.match(html, /Real textures\. Real stories\./);
-  assert.match(html, /Rhythms that move you\./);
-  assert.match(html, /Every note has a pulse\./);
+test('removes the red divider and the complete About values block', () => {
+  assert.doesNotMatch(html, /class="marquee"|class="about-values"|Real textures\. Real stories\.|Rhythms that move you\.|Every note has a pulse\./);
+  assert.doesNotMatch(css, /\.marquee|@keyframes marquee|\.about-values/);
 });
 
 test('content-driven source links resolve and open safely', () => {

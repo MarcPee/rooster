@@ -638,34 +638,6 @@ h2 em,
   margin-top: 1rem;
 }
 
-.about-values {
-  display: grid;
-  grid-column: 1 / -1;
-  margin-top: 2rem;
-  border-top: 1px solid rgb(201 184 162 / 18%);
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.about-values > div {
-  display: grid;
-  padding: 2rem 2rem 0 0;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.25rem 1rem;
-}
-
-.about-values span {
-  color: var(--electric);
-  font-family: var(--display);
-  font-size: 0.8rem;
-}
-
-.about-values p {
-  margin: 0;
-  grid-column: 2;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
 .music {
   background: rgb(23 17 13 / 84%);
   color: var(--cream);
@@ -1475,15 +1447,6 @@ html:not(.js) .audio-status {
   .shows-heading h2,
   .booking-copy h2 {
     font-size: clamp(2.5rem, 12vw, 4rem);
-  }
-
-  .about-values {
-    grid-template-columns: 1fr;
-  }
-
-  .about-values > div {
-    padding-block: 1.5rem;
-    border-bottom: 1px solid rgb(201 184 162 / 12%);
   }
 
   .music-heading h2 {
