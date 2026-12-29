@@ -93,6 +93,14 @@ test('merges the fluent English band story into About and removes the Dutch sect
   }
 });
 
+test('removes the red divider and the Grit, Groove, and Soul labels', () => {
+  assert.doesNotMatch(html, /class="marquee"|<strong>(?:Grit|Groove|Soul)<\/strong>/);
+  assert.doesNotMatch(css, /\.marquee|@keyframes marquee|\.about-values strong/);
+  assert.match(html, /Real textures\. Real stories\./);
+  assert.match(html, /Rhythms that move you\./);
+  assert.match(html, /Every note has a pulse\./);
+});
+
 test('content-driven source links resolve and open safely', () => {
   const bindings = [...html.matchAll(/data-content-href="([^"]+)"/g)].map((match) => match[1]);
   const links = html.match(/<a\b[^>]*data-content-href[^>]*>/g) || [];
