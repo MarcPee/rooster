@@ -1,6 +1,6 @@
 # Rooster
 
-A responsive static website for Rooster, a blues and rock band. It keeps the uploaded Rooster logo in the header, hero, and footer and uses licensed photography, full-site smoke effects, and a dark blues-rock theme with central editable content, mobile navigation, synthesized riff previews, and a booking form that opens the visitor’s email app.
+A responsive static website for Rooster, a blues and rock band. It keeps the uploaded Rooster logo in the header, hero, and footer and uses licensed photography, animated full-site smoke, and a rugged vintage whiskey-label theme with central editable content, mobile navigation, synthesized riff previews, and a booking form that opens the visitor’s email app.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ Open `js/content.js` in a text editor. Change the text between the single quotes
 
 - `brand` controls the ROOSTER name, BLUES & ROCK tagline, and logo alternative text.
 - `hero`, `about`, `music`, `shows`, `manifesto`, `booking`, and `footer` control the main website copy.
-- `bandStory` controls the supplied Dutch band description shown below the English About copy.
+- `bandStory` controls the proofread Dutch band description shown below the English About copy.
 - `contact.email` controls both the visible booking address and the address used by the booking form.
 - `shows.events` controls the found event details, booking copy, and source labels. Event years remain marked as “year not listed” until they are confirmed.
 - `sources` controls the Cultuurhuis Heerlen and public Facebook source URLs.
@@ -30,9 +30,9 @@ To change the logo, replace `assets/rooster-logo.png` with a new image using the
 
 ## Edit the visual theme
 
-The colors and fonts are defined at the top of `styles.css`. The photographic blues-rock theme uses near-black surfaces, softer cool gray text, muted steel blue, subdued amber, and deep crimson. Headings use Anton, labels use Barlow Condensed, and body copy uses DM Sans.
+The colors and fonts are defined at the top of `styles.css`. The rugged whiskey-label theme uses warm near-black surfaces, aged parchment text, copper and subdued whiskey accents, and deep crimson. Headings use Alfa Slab One, labels use Special Elite, and body copy uses Roboto Slab. Slightly rotated headings, double label borders, heavier grain, and animated smoke give the site a worn stage-poster character without copying a drinks brand’s logo.
 
-The hero photograph is `assets/blues-rock-guitar.jpg` by **Andre Moura**, downloaded from [Pexels](https://www.pexels.com/photo/close-up-shot-of-an-electric-guitar-6445429/) and used under the [Pexels license](https://www.pexels.com/license/). It covers the full hero and is reused as a blurred, low-opacity fixed smoke texture behind the site sections. The image is cropped, darkened, and desaturated with CSS. Attribution is not required but is shown in the hero. The uploaded band logo remains in `assets/rooster-logo.png`, in the header, on the right side of the hero, and in the footer. On narrow screens, the hero logo moves below the copy and aligns right. The favicon is a neutral typographic “R” rather than an additional cartoon character.
+The hero photograph is `assets/blues-rock-guitar.jpg` by **Andre Moura**, downloaded from [Pexels](https://www.pexels.com/photo/close-up-shot-of-an-electric-guitar-6445429/) and used under the [Pexels license](https://www.pexels.com/license/). It covers the full hero and is reused as a blurred fixed smoke texture behind the site sections. The smoke drifts slowly and the existing reduced-motion rule stops the drift. The image is cropped, darkened, and desaturated with CSS. Attribution is not required but is shown in the hero. The uploaded band logo remains in `assets/rooster-logo.png`, in the header, on the right side of the hero, and in the footer. On narrow screens, the hero logo moves below the copy and aligns right. The favicon is a neutral typographic “R” rather than an additional cartoon character.
 
 Change the CSS variables in `:root` to adjust the palette. Keep text contrast at or above 4.5:1 for normal-sized text; the automated tests check the key color pairs.
 

@@ -66,21 +66,26 @@ test('every content and alternative-text binding resolves to nonempty text', () 
   });
 });
 
-test('includes the complete supplied Dutch band story with language markup', () => {
+test('includes the proofread Dutch band story without the duplicate band label', () => {
   const story = siteContent.bandStory;
   const paragraphs = [story.intro, story.paragraph1, story.paragraph2, story.paragraph3, story.paragraph4, story.paragraph5];
 
   assert.match(html, /<article class="band-story" lang="nl" aria-labelledby="band-story-title"/);
+  assert.doesNotMatch(html, /01 \/ The band/);
+  assert.match(html, /<p class="eyebrow">De band<\/p>/);
   assert.equal(story.title, 'Rooster Blues & Rock Band');
   assert.equal(story.label, 'Beschrijving');
   assert.equal(paragraphs.length, 6);
   assert.ok(paragraphs.every((paragraph) => paragraph.trim().length > 0));
   assert.equal(paragraphs[0], 'Rooster – Blues & Rock Band');
-  assert.match(paragraphs[1], /^Maak kennis met Rooster,/);
+  assert.match(paragraphs[1], /^Maak kennis met Rooster:/);
+  assert.match(paragraphs[2], /authentiek geluid/);
   assert.match(paragraphs[2], /recht in je ziel raakt\.$/);
-  assert.match(paragraphs[3], /frisse en eigen twist\.$/);
-  assert.match(paragraphs[4], /niet stil kunt staan\.$/);
+  assert.match(paragraphs[3], /frisse en eigenzinnige draai\.$/);
+  assert.match(paragraphs[4], /doorgewinterde bluesfan/);
+  assert.match(paragraphs[4], /niet stil blijven staan\.$/);
   assert.match(paragraphs[5], /wild muzikaal avontuur\.$/);
+  assert.doesNotMatch(contentSource, /authentieke sound|onweerstaanbare hooks|die-hard bluesfan|eigen twist/);
   for (let index = 1; index <= 5; index += 1) {
     assert.match(html, new RegExp(`data-content="bandStory\\.paragraph${index}"`));
   }
@@ -146,13 +151,15 @@ test('includes mobile breakpoints and reduced-motion support', () => {
   assert.match(css, /:focus-visible/);
 });
 
-test('uses full-site smoke, a full-hero photograph, and the returned hero logo', () => {
-  for (const token of ['--ink: #05070a', '--cream: #b7c0ca', '--muted: #7f8996', '--denim: #111c2a', '--electric: #6f8fae', '--amber: #a87b2a', '--crimson: #8f1f2d']) {
+test('uses whiskey-label typography, animated full-site smoke, and the hero logo', () => {
+  for (const token of ['--ink: #0b0907', '--cream: #c9b8a2', '--muted: #9b8870', '--denim: #211811', '--electric: #b07a42', '--amber: #b58a4a', '--crimson: #6f1d24']) {
     assert.ok(css.includes(token), token);
   }
-  assert.match(css, /Anton/);
-  assert.match(css, /Barlow Condensed/);
-  assert.doesNotMatch(css, /Alfa Slab One|Oswald|--orange|--rust|--sage/);
+  assert.match(css, /Alfa Slab One/);
+  assert.match(css, /Special Elite/);
+  assert.match(css, /Roboto Slab/);
+  assert.doesNotMatch(css, /Anton|Barlow Condensed|DM Sans|Oswald|--orange|--rust|--sage/);
+  assert.match(html, /<meta name="theme-color" content="#0b0907">/);
   assert.match(html, /sound-card sound-card-denim/);
   assert.match(html, /class="manifesto-caption"/);
 
@@ -161,11 +168,13 @@ test('uses full-site smoke, a full-hero photograph, and the returned hero logo',
   assert.ok(existsSync(new URL('../assets/blues-rock-guitar.jpg', import.meta.url)));
   assert.match(html, /class="hero-photo"/);
   assert.match(css, /\.hero-photo\s*\{[^}]*inset: 0;[^}]*width: 100%;/s);
-  assert.match(css, /body::after\s*\{[^}]*position: fixed;[^}]*url\('assets\/blues-rock-guitar\.jpg'\)/s);
+  assert.match(css, /body::after\s*\{[^}]*position: fixed;[^}]*url\('assets\/blues-rock-guitar\.jpg'\)[^}]*opacity: 0\.34;[^}]*animation: smoke-drift/s);
+  assert.match(css, /@keyframes smoke-drift/);
   assert.match(css, /\.hero-logo\s*\{[^}]*grid-column: 2;[^}]*grid-row: 1;/s);
   assert.doesNotMatch(html, /guitar-silhouette|hero-art|manifesto-guitar/);
   assert.doesNotMatch(css, /guitar-silhouette|hero-art|hero-stamp|manifesto-guitar|manifesto img/);
   assert.doesNotMatch(favicon, /<path|<circle|#F5B301|#B3252B|#F5EFE0/);
+  assert.match(favicon, /#C9B8A2/);
   assert.match(favicon, />R<\/text>/);
   assert.equal(siteContent.photo.credit, 'Photo: Andre Moura / Pexels');
   assert.match(html, /data-content="photo.credit"/);
@@ -184,21 +193,22 @@ test('key text color pairs meet WCAG AA contrast', () => {
   }
 
   const pairs = [
-    ['cream on ink', '#b7c0ca', '#05070a'],
-    ['muted on ink', '#7f8996', '#05070a'],
-    ['muted on surface', '#7f8996', '#0d1117'],
-    ['muted on denim', '#7f8996', '#111c2a'],
-    ['amber on ink', '#a87b2a', '#05070a'],
-    ['steel on ink', '#6f8fae', '#05070a'],
-    ['steel on surface', '#6f8fae', '#0d1117'],
-    ['steel on denim', '#6f8fae', '#111c2a'],
-    ['cream on denim', '#b7c0ca', '#111c2a'],
-    ['cream-deep on denim', '#98a2ae', '#111c2a'],
-    ['light gold on denim', '#ab8e55', '#111c2a'],
-    ['cream on crimson', '#b7c0ca', '#8f1f2d'],
-    ['cream on crimson-dark', '#b7c0ca', '#4f141c'],
-    ['light gold on crimson-dark', '#ab8e55', '#4f141c'],
-    ['ink on silver', '#05070a', '#aeb7c0']
+    ['parchment on ink', '#c9b8a2', '#0b0907'],
+    ['muted on ink', '#9b8870', '#0b0907'],
+    ['muted on surface', '#9b8870', '#17110d'],
+    ['muted on charcoal', '#9b8870', '#211811'],
+    ['muted on crimson-dark', '#9b8870', '#3d1215'],
+    ['amber on ink', '#b58a4a', '#0b0907'],
+    ['copper on ink', '#b07a42', '#0b0907'],
+    ['copper on surface', '#b07a42', '#17110d'],
+    ['copper on charcoal', '#b07a42', '#211811'],
+    ['parchment on charcoal', '#c9b8a2', '#211811'],
+    ['dim parchment on charcoal', '#a99882', '#211811'],
+    ['whiskey light on charcoal', '#c09a5b', '#211811'],
+    ['parchment on crimson', '#c9b8a2', '#6f1d24'],
+    ['parchment on crimson-dark', '#c9b8a2', '#3d1215'],
+    ['whiskey light on crimson-dark', '#c09a5b', '#3d1215'],
+    ['ink on ash', '#0b0907', '#b8a58e']
   ];
 
   pairs.forEach(([name, foreground, background]) => {

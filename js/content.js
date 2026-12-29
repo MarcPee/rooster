@@ -26,11 +26,11 @@ export const siteContent = {
     title: 'Rooster Blues & Rock Band',
     label: 'Beschrijving',
     intro: 'Rooster – Blues & Rock Band',
-    paragraph1: 'Maak kennis met Rooster, de band die de rauwe energie van rock en de soulvolle diepgang van blues samenbrengt in een onvergetelijke muzikale ervaring.',
-    paragraph2: 'Gevormd uit de passie voor authentieke sound en pure creativiteit, is Rooster meer dan alleen een band – het is een krachtige muzikale stem die je recht in je ziel raakt.',
-    paragraph3: 'Met harde riffs, zompige grooves en onweerstaanbare hooks brengen ze een sound die doet denken aan de iconen van de blues en rock, maar met een frisse en eigen twist.',
-    paragraph4: 'Of je nu een die-hard bluesfan bent of een rockliefhebber met een voorliefde voor avontuur, Rooster zorgt ervoor dat je niet stil kunt staan.',
-    paragraph5: 'Ze hebben de kunst van het spelen met emotie en energie in hun vingers, en met elke noot weten ze het publiek te grijpen en mee te nemen op een wild muzikaal avontuur.'
+    paragraph1: 'Maak kennis met Rooster: de band waar de rauwe energie van rock en de soulvolle diepgang van blues samenkomen in een onvergetelijke muzikale ervaring.',
+    paragraph2: 'Rooster is gevormd uit passie voor authentiek geluid en pure creativiteit. De band is meer dan een groep muzikanten: een krachtige muzikale stem die je recht in je ziel raakt.',
+    paragraph3: 'Harde riffs, zompige grooves en pakkende melodieën vormen een eigen geluid, geworteld in de groten van blues en rock, maar met een frisse en eigenzinnige draai.',
+    paragraph4: 'Of je nu een doorgewinterde bluesfan bent of een rockliefhebber die van avontuur houdt: bij Rooster kun je niet stil blijven staan.',
+    paragraph5: 'Rooster speelt met emotie en energie. Elke noot grijpt het publiek en neemt het mee op een wild muzikaal avontuur.'
   },
   music: {
     title: 'Turn it',
