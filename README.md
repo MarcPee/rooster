@@ -17,8 +17,7 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The server binds to loopbac
 Open `js/content.js` in a text editor. Change the text between the single quotes, save the file, and refresh the browser. Do not rename the keys or remove the quotes and commas.
 
 - `brand` controls the ROOSTER name, BLUES & ROCK tagline, and logo alternative text.
-- `hero`, `about`, `music`, `shows`, `manifesto`, `booking`, and `footer` control the main website copy.
-- `bandStory` controls the proofread Dutch band description shown below the English About copy.
+- `hero`, `about`, `music`, `shows`, `manifesto`, `booking`, and `footer` control the main website copy. `about` contains the fluent English band story and verified musical influences.
 - `contact.email` controls both the visible booking address and the address used by the booking form.
 - `shows.events` controls the found event details, booking copy, and source labels. Event years remain marked as “year not listed” until they are confirmed.
 - `sources` controls the Cultuurhuis Heerlen and public Facebook source URLs.
@@ -36,6 +35,10 @@ The hero photograph is `assets/blues-rock-guitar.jpg` by **Andre Moura**, downlo
 
 Change the CSS variables in `:root` to adjust the palette. Keep text contrast at or above 4.5:1 for normal-sized text; the automated tests check the key color pairs.
 
+## Browser and accessibility support
+
+The layout uses flexible columns and breakpoints at 1050, 900, 800, 560, and 480 pixels. The root font size remains 100%, browser zoom is not disabled, long text and email addresses can wrap, and the navigation switches to a menu earlier on narrow screens. Reduced-motion, higher-contrast, and forced-colors preferences have dedicated rules. Without JavaScript, the navigation remains usable, the booking form and audio controls are hidden, and a noscript message directs visitors to the booking email link.
+
 ## Checks
 
 Requires Node.js 18 or newer.
@@ -45,7 +48,7 @@ npm test
 npm run check
 ```
 
-The tests cover local assets, content bindings, source-link safety, fragment links, accessibility basics, theme colors, WCAG AA contrast, booking-email generation, and audio scheduling.
+The tests cover local assets, content bindings, the English About translation, source-link safety, fragment links, responsive and browser-setting support, accessibility basics, theme colors, WCAG AA contrast, booking-email generation, and audio scheduling.
 
 ## Customize before launch
 

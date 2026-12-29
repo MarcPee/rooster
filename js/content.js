@@ -17,20 +17,13 @@ export const siteContent = {
   about: {
     title: 'Not just heard.',
     titleAccent: 'Felt.',
-    lead: 'Rooster is a cover band combining the soul of blues with the raw edge of rock.',
-    paragraph1: 'We share our love and passion for music with other people. Every performance is a celebration of blues and rock!',
-    paragraph2: 'From the gritty tones of ZZ Top to the soulful sounds of Wilson Pickett, from Sonny Boy Williamson to Zappa and the unforgettable Herman Brood, Rooster brings a mix of old and modern classics to the stage.',
+    lead: 'Meet Rooster, a cover band where the raw energy of rock meets the soulful depth of blues in an unforgettable musical experience.',
+    paragraph1: 'Rooster was built on a passion for authentic sound and pure creativity. More than just a group of musicians, the band has a powerful voice that speaks straight to your soul.',
+    paragraph2: 'Hard-hitting riffs, swampy grooves and catchy melodies create a distinctive sound, rooted in the greats of blues and rock but with a fresh edge of its own.',
+    paragraph3: 'Whether you’re a seasoned blues fan or a rock lover looking for adventure, Rooster plays with emotion and energy, sharing that passion with every crowd.',
+    paragraph4: 'Every note grabs the crowd and takes them on a wild musical ride. Every performance is a celebration of blues and rock.',
+    paragraph5: 'From the gritty tones of ZZ Top to the soulful sounds of Wilson Pickett, from Sonny Boy Williamson to Zappa and the unforgettable Herman Brood, Rooster brings a mix of old and modern classics to the stage.',
     sourceLabel: 'Source: Cultuurhuis Heerlen'
-  },
-  bandStory: {
-    title: 'Rooster Blues & Rock Band',
-    label: 'Beschrijving',
-    intro: 'Rooster – Blues & Rock Band',
-    paragraph1: 'Maak kennis met Rooster: de band waar de rauwe energie van rock en de soulvolle diepgang van blues samenkomen in een onvergetelijke muzikale ervaring.',
-    paragraph2: 'Rooster is gevormd uit passie voor authentiek geluid en pure creativiteit. De band is meer dan een groep muzikanten: een krachtige muzikale stem die je recht in je ziel raakt.',
-    paragraph3: 'Harde riffs, zompige grooves en pakkende melodieën vormen een eigen geluid, geworteld in de groten van blues en rock, maar met een frisse en eigenzinnige draai.',
-    paragraph4: 'Of je nu een doorgewinterde bluesfan bent of een rockliefhebber die van avontuur houdt: bij Rooster kun je niet stil blijven staan.',
-    paragraph5: 'Rooster speelt met emotie en energie. Elke noot grijpt het publiek en neemt het mee op een wild muzikaal avontuur.'
   },
   music: {
     title: 'Turn it',

@@ -19,7 +19,9 @@ test('has one main landmark, one h1, and a named navigation', () => {
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.match(html, /<nav[^>]*aria-label="Main navigation"/);
   assert.match(html, /<html lang="en">/);
-  assert.match(html, /<meta name="viewport"/);
+  const viewport = html.match(/<meta name="viewport" content="([^"]+)"/)?.[1] || '';
+  assert.ok(viewport);
+  assert.doesNotMatch(viewport, /maximum-scale|user-scalable=no/);
 });
 
 test('all fragment links resolve to unique IDs', () => {
@@ -66,30 +68,29 @@ test('every content and alternative-text binding resolves to nonempty text', () 
   });
 });
 
-test('includes the proofread Dutch band story without the duplicate band label', () => {
-  const story = siteContent.bandStory;
-  const paragraphs = [story.intro, story.paragraph1, story.paragraph2, story.paragraph3, story.paragraph4, story.paragraph5];
+test('merges the fluent English band story into About and removes the Dutch section', () => {
+  const about = siteContent.about;
 
-  assert.match(html, /<article class="band-story" lang="nl" aria-labelledby="band-story-title"/);
-  assert.doesNotMatch(html, /01 \/ The band/);
-  assert.match(html, /<p class="eyebrow">De band<\/p>/);
-  assert.equal(story.title, 'Rooster Blues & Rock Band');
-  assert.equal(story.label, 'Beschrijving');
-  assert.equal(paragraphs.length, 6);
-  assert.ok(paragraphs.every((paragraph) => paragraph.trim().length > 0));
-  assert.equal(paragraphs[0], 'Rooster – Blues & Rock Band');
-  assert.match(paragraphs[1], /^Maak kennis met Rooster:/);
-  assert.match(paragraphs[2], /authentiek geluid/);
-  assert.match(paragraphs[2], /recht in je ziel raakt\.$/);
-  assert.match(paragraphs[3], /frisse en eigenzinnige draai\.$/);
-  assert.match(paragraphs[4], /doorgewinterde bluesfan/);
-  assert.match(paragraphs[4], /niet stil blijven staan\.$/);
-  assert.match(paragraphs[5], /wild muzikaal avontuur\.$/);
-  assert.doesNotMatch(contentSource, /authentieke sound|onweerstaanbare hooks|die-hard bluesfan|eigen twist/);
-  for (let index = 1; index <= 5; index += 1) {
-    assert.match(html, new RegExp(`data-content="bandStory\\.paragraph${index}"`));
+  assert.equal(siteContent.bandStory, undefined);
+  assert.doesNotMatch(html, /band-story|lang="nl"|De band|Beschrijving/);
+  assert.doesNotMatch(contentSource, /bandStory|Maak kennis|authentiek geluid|doorgewinterde/);
+  assert.doesNotMatch(css, /\.band-story/);
+  assert.match(html, /<p class="eyebrow">01 \/ About<\/p>/);
+  assert.match(about.lead, /^Meet Rooster, a cover band/);
+  assert.match(about.paragraph1, /authentic sound and pure creativity/);
+  assert.match(about.paragraph1, /speaks straight to your soul\.$/);
+  assert.match(about.paragraph2, /^Hard-hitting riffs, swampy grooves and catchy melodies/);
+  assert.match(about.paragraph2, /fresh edge of its own\.$/);
+  assert.match(about.paragraph3, /seasoned blues fan/);
+  assert.match(about.paragraph3, /sharing that passion with every crowd\.$/);
+  assert.match(about.paragraph4, /grabs the crowd and takes them on a wild musical ride\./);
+  assert.match(about.paragraph4, /Every performance is a celebration of blues and rock\.$/);
+  for (const influence of ['ZZ Top', 'Wilson Pickett', 'Sonny Boy Williamson', 'Zappa', 'Herman Brood']) {
+    assert.ok(about.paragraph5.includes(influence), `Missing influence: ${influence}`);
   }
-  assert.match(css, /\.band-story\s*\{[^}]*grid-column: 1 \/ -1;/s);
+  for (let index = 1; index <= 5; index += 1) {
+    assert.match(html, new RegExp(`data-content="about\\.paragraph${index}"`));
+  }
 });
 
 test('content-driven source links resolve and open safely', () => {
@@ -143,10 +144,20 @@ test('project has no runtime package dependencies', () => {
   assert.ok(packageJson.scripts.dev.includes('127.0.0.1'));
 });
 
-test('includes mobile breakpoints and reduced-motion support', () => {
-  assert.match(css, /@media \(max-width: 760px\)/);
+test('supports responsive layouts and browser accessibility settings', () => {
+  assert.match(css, /color-scheme: dark/);
+  assert.match(css, /font-size: 100%/);
+  assert.match(css, /@media \(max-width: 900px\)/);
   assert.match(css, /@media \(max-width: 560px\)/);
+  assert.match(css, /@media \(max-width: 480px\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /@media \(prefers-contrast: more\)/);
+  assert.match(css, /@media \(forced-colors: active\)/);
+  assert.match(css, /body::after\s*\{[^}]*animation: none;/s);
+  assert.match(css, /html:not\(\.js\) \.site-nav/);
+  assert.match(css, /html:not\(\.js\) \.booking-form/);
+  assert.match(html, /<noscript><p class="noscript-note">JavaScript is disabled\./);
+  assert.match(html, /<span data-year>\d{4}<\/span>/);
   assert.match(css, /\.skip-link:focus/);
   assert.match(css, /:focus-visible/);
 });
@@ -202,6 +213,7 @@ test('key text color pairs meet WCAG AA contrast', () => {
     ['copper on ink', '#b07a42', '#0b0907'],
     ['copper on surface', '#b07a42', '#17110d'],
     ['copper on charcoal', '#b07a42', '#211811'],
+    ['high-contrast copper on charcoal', '#d0a35f', '#211811'],
     ['parchment on charcoal', '#c9b8a2', '#211811'],
     ['dim parchment on charcoal', '#a99882', '#211811'],
     ['whiskey light on charcoal', '#c09a5b', '#211811'],
