@@ -18,6 +18,7 @@ Open `js/content.js` in a text editor. Change the text between the single quotes
 
 - `brand` controls the ROOSTER name, BLUES & ROCK tagline, and logo alternative text.
 - `hero`, `about`, `music`, `shows`, `manifesto`, `booking`, and `footer` control the main website copy.
+- `bandStory` controls the supplied Dutch band description shown below the English About copy.
 - `contact.email` controls both the visible booking address and the address used by the booking form.
 - `shows.events` controls the found event details, booking copy, and source labels. Event years remain marked as “year not listed” until they are confirmed.
 - `sources` controls the Cultuurhuis Heerlen and public Facebook source URLs.

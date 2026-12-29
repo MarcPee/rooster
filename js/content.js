@@ -22,6 +22,16 @@ export const siteContent = {
     paragraph2: 'From the gritty tones of ZZ Top to the soulful sounds of Wilson Pickett, from Sonny Boy Williamson to Zappa and the unforgettable Herman Brood, Rooster brings a mix of old and modern classics to the stage.',
     sourceLabel: 'Source: Cultuurhuis Heerlen'
   },
+  bandStory: {
+    title: 'Rooster Blues & Rock Band',
+    label: 'Beschrijving',
+    intro: 'Rooster – Blues & Rock Band',
+    paragraph1: 'Maak kennis met Rooster, de band die de rauwe energie van rock en de soulvolle diepgang van blues samenbrengt in een onvergetelijke muzikale ervaring.',
+    paragraph2: 'Gevormd uit de passie voor authentieke sound en pure creativiteit, is Rooster meer dan alleen een band – het is een krachtige muzikale stem die je recht in je ziel raakt.',
+    paragraph3: 'Met harde riffs, zompige grooves en onweerstaanbare hooks brengen ze een sound die doet denken aan de iconen van de blues en rock, maar met een frisse en eigen twist.',
+    paragraph4: 'Of je nu een die-hard bluesfan bent of een rockliefhebber met een voorliefde voor avontuur, Rooster zorgt ervoor dat je niet stil kunt staan.',
+    paragraph5: 'Ze hebben de kunst van het spelen met emotie en energie in hun vingers, en met elke noot weten ze het publiek te grijpen en mee te nemen op een wild muzikaal avontuur.'
+  },
   music: {
     title: 'Turn it',
     titleAccent: 'up.',

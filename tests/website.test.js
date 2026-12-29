@@ -66,6 +66,27 @@ test('every content and alternative-text binding resolves to nonempty text', () 
   });
 });
 
+test('includes the complete supplied Dutch band story with language markup', () => {
+  const story = siteContent.bandStory;
+  const paragraphs = [story.intro, story.paragraph1, story.paragraph2, story.paragraph3, story.paragraph4, story.paragraph5];
+
+  assert.match(html, /<article class="band-story" lang="nl" aria-labelledby="band-story-title"/);
+  assert.equal(story.title, 'Rooster Blues & Rock Band');
+  assert.equal(story.label, 'Beschrijving');
+  assert.equal(paragraphs.length, 6);
+  assert.ok(paragraphs.every((paragraph) => paragraph.trim().length > 0));
+  assert.equal(paragraphs[0], 'Rooster – Blues & Rock Band');
+  assert.match(paragraphs[1], /^Maak kennis met Rooster,/);
+  assert.match(paragraphs[2], /recht in je ziel raakt\.$/);
+  assert.match(paragraphs[3], /frisse en eigen twist\.$/);
+  assert.match(paragraphs[4], /niet stil kunt staan\.$/);
+  assert.match(paragraphs[5], /wild muzikaal avontuur\.$/);
+  for (let index = 1; index <= 5; index += 1) {
+    assert.match(html, new RegExp(`data-content="bandStory\\.paragraph${index}"`));
+  }
+  assert.match(css, /\.band-story\s*\{[^}]*grid-column: 1 \/ -1;/s);
+});
+
 test('content-driven source links resolve and open safely', () => {
   const bindings = [...html.matchAll(/data-content-href="([^"]+)"/g)].map((match) => match[1]);
   const links = html.match(/<a\b[^>]*data-content-href[^>]*>/g) || [];
