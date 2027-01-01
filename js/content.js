@@ -68,6 +68,16 @@ export const siteContent = {
     soulTitle: 'Old & modern',
     soulDescription: 'A mix of classic and modern songs that takes the audience on a musical journey.'
   },
+  videos: {
+    titleLine1: 'Straight from',
+    titleAccent: 'the stage.',
+    intro: 'Live fragments and compilation reels from Rooster shows, straight from the band’s YouTube channel.',
+    watchLabel: 'Watch on YouTube',
+    v1Title: 'Compilation 1',
+    v2Title: 'Compilation 2',
+    v3Title: 'Compilation 3',
+    v4Title: 'Compilation 4'
+  },
   shows: {
     titleLine1: 'Meet us in',
     titleLine2: 'the',

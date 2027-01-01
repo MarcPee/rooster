@@ -2007,3 +2007,60 @@ html:not(.js) .audio-status {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Videos */
+.videos-intro {
+  max-width: 34rem;
+  margin: 1rem 0 3rem;
+  color: var(--muted);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.video-card {
+  margin: 0;
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--electric);
+  outline: 1px solid rgb(201 184 162 / 22%);
+  outline-offset: -5px;
+  background: rgb(11 9 7 / 88%);
+  box-shadow: 6px 6px 0 rgb(0 0 0 / 55%);
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-card figcaption {
+  display: flex;
+  margin-top: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: var(--cream);
+  font-family: var(--condensed);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  .video-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
