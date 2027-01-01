@@ -92,9 +92,16 @@ export const siteContent = {
   contact: {
     email: 'booking@rooster.example'
   },
+  social: {
+    heading: 'Follow Rooster',
+    facebookLabel: 'Facebook',
+    facebookUrl: 'https://www.facebook.com/p/Rooster-Blues-Rock-Band-61555300747383/',
+    youtubeLabel: 'YouTube',
+    youtubeUrl: 'https://www.youtube.com/@RoosterBluesRockBand'
+  },
   sources: {
     cultuurhuis: 'https://www.cultuurhuisheerlen.nl/programma/rooster-blues-rock-band-billy-and-the-beavers',
-    facebook: 'https://www.facebook.com/61555300747383'
+    facebook: 'https://www.facebook.com/p/Rooster-Blues-Rock-Band-61555300747383/'
   },
   photo: {
     credit: 'Photo: Andre Moura / Pexels',
