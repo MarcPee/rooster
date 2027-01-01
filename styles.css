@@ -1231,6 +1231,38 @@ html:not(.js) .audio-status {
   color: var(--electric);
 }
 
+.footer-tagline {
+  min-width: 0;
+}
+
+.footer-social {
+  display: flex;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-social a {
+  display: inline-flex;
+  padding: 0.45rem 0.9rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(201 184 162 / 35%);
+  color: var(--cream-deep);
+  font-family: var(--condensed);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.footer-social a:hover {
+  border-color: var(--electric);
+  background: rgb(176 122 66 / 12%);
+  color: var(--electric);
+}
+
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
