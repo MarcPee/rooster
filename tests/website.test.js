@@ -116,7 +116,7 @@ test('includes fifteen optimized live photos in a responsive gallery below About
     assert.match(tag, /width="\d+" height="\d+"/);
     assert.match(tag, new RegExp(`data-content-alt="gallery\\.alt${index + 1}"`));
   });
-  assert.match(css, /\.gallery-grid\s*\{[^}]*columns: 3 18rem;/s);
+  assert.match(css, /\.gallery-grid\s*\{[^}]*columns: 4 12rem;/s);
   assert.match(css, /\.gallery-item\s*\{[^}]*break-inside: avoid;/s);
   assert.equal(siteContent.gallery.alt15, 'Rooster closing another jam session in Belfeld');
 });

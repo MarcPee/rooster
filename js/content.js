@@ -29,6 +29,8 @@ export const siteContent = {
     eyebrow: '02 / Live in concert',
     title: 'Live. Loud. Rooster.',
     intro: 'Live at the Belfeld jam session and the MOP Tribute afternoon in Weert: raw guitars, deep grooves and the energy of a Rooster night.',
+    belfeldTitle: 'Belfeld jam session',
+    mopTitle: 'MOP Tribute afternoon, Weert',
     alt1: 'Rooster live at the jam session in Belfeld',
     alt2: 'Live impression from the Belfeld jam session',
     alt3: 'Raw guitars and deep grooves in Belfeld',
