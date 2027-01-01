@@ -690,6 +690,161 @@ h2 em,
   filter: saturate(1) contrast(1.05) brightness(1);
 }
 
+.gallery-trigger {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.gallery-trigger:focus-visible {
+  outline-offset: 3px;
+}
+
+.gallery-item:has(.gallery-trigger:focus-visible) img {
+  filter: saturate(1) contrast(1.05) brightness(1);
+}
+
+body.photo-viewer-open {
+  overflow: hidden;
+}
+
+html:not(.js) [data-photo-viewer] {
+  display: none;
+}
+
+.photo-viewer {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  overflow: hidden;
+  border: 0;
+  background: rgb(11 9 7 / 98%);
+  color: var(--cream);
+}
+
+.photo-viewer::backdrop {
+  background: rgb(0 0 0 / 88%);
+}
+
+.photo-viewer-shell {
+  display: grid;
+  width: min(100%, 90rem);
+  height: 100%;
+  min-height: 0;
+  margin-inline: auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+}
+
+.photo-viewer-toolbar,
+.photo-viewer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.photo-viewer-title,
+.photo-viewer-caption,
+.photo-viewer-count {
+  margin: 0;
+}
+
+.photo-viewer-title {
+  font-family: var(--condensed);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.photo-viewer-close,
+.photo-viewer-nav {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--electric);
+  border-radius: 0;
+  background: var(--denim);
+  color: var(--cream);
+  font-family: var(--condensed);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.photo-viewer-close,
+.photo-viewer-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.photo-viewer-close:hover,
+.photo-viewer-nav:hover {
+  background: var(--electric);
+  color: var(--ink);
+}
+
+.photo-viewer-close:focus-visible,
+.photo-viewer-nav:focus-visible {
+  outline-color: var(--cream);
+}
+
+.photo-viewer-stage {
+  display: grid;
+  min-height: 0;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.photo-viewer-image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: auto;
+  border: 1px solid rgb(201 184 162 / 35%);
+  object-fit: contain;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 55%);
+}
+
+.photo-viewer-footer {
+  align-items: flex-start;
+}
+
+.photo-viewer-caption {
+  max-width: 70rem;
+  color: var(--cream-deep);
+  font-size: 0.85rem;
+}
+
+.photo-viewer-count {
+  flex: none;
+  color: var(--electric);
+  font-family: var(--condensed);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .music {
   background: rgb(23 17 13 / 84%);
   color: var(--cream);
@@ -1479,6 +1634,56 @@ html:not(.js) .audio-status {
 }
 
 @media (max-width: 560px) {
+  .photo-viewer {
+    padding: 0.75rem;
+  }
+
+  .photo-viewer-shell {
+    gap: 0.75rem;
+  }
+
+  .photo-viewer-title {
+    font-size: 0.68rem;
+  }
+
+  .photo-viewer-close {
+    padding: 0.65rem;
+  }
+
+  .photo-viewer-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  .photo-viewer-image {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .photo-viewer-nav {
+    width: 100%;
+    grid-row: 2;
+  }
+
+  .photo-viewer-previous {
+    grid-column: 1;
+  }
+
+  .photo-viewer-next {
+    grid-column: 2;
+  }
+
+  .photo-viewer-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .photo-viewer-caption {
+    font-size: 0.75rem;
+  }
+
   .hero {
     width: 100%;
     padding: 8rem 5vw 2rem;
@@ -1675,6 +1880,17 @@ html:not(.js) .audio-status {
     border-color: currentColor;
     outline-color: currentColor;
   }
+
+  .photo-viewer-close,
+  .photo-viewer-nav {
+    border-color: currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  .photo-viewer-image {
+    border-color: currentColor;
+  }
 }
 
 @media (forced-colors: active) {
@@ -1705,6 +1921,27 @@ html:not(.js) .audio-status {
   .button {
     background: ButtonFace;
     color: ButtonText;
+  }
+
+  .photo-viewer {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .photo-viewer::backdrop {
+    background: Canvas;
+  }
+
+  .photo-viewer-close,
+  .photo-viewer-nav {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .photo-viewer-image {
+    border-color: CanvasText;
   }
 
   .show-date {

@@ -18,7 +18,7 @@ Open `js/content.js` in a text editor. Change the text between the single quotes
 
 - `brand` controls the ROOSTER name, BLUES & ROCK tagline, and logo alternative text.
 - `hero`, `about`, `music`, `shows`, `manifesto`, `booking`, and `footer` control the main website copy. `about` contains the fluent English band story and verified musical influences.
-- `gallery` controls the live-gallery heading, introduction, and alternative text for all eight photos.
+- `gallery` controls the live-gallery heading, introduction, alternative text for all fifteen photos, and photo-viewer labels.
 - `contact.email` controls both the visible booking address and the address used by the booking form.
 - `shows.events` controls the found event details, booking copy, and source labels. Event years remain marked as “year not listed” until they are confirmed.
 - `sources` controls the Cultuurhuis Heerlen and public Facebook source URLs.
@@ -36,7 +36,9 @@ The hero photograph is `assets/blues-rock-guitar.jpg` by **Andre Moura**, downlo
 
 ## Live photo gallery
 
-Eight uploaded live photos appear in a responsive masonry gallery directly below About. The images in `assets/gallery/` are converted to WebP, limited to 1200 pixels on their longest side, and total approximately 1 MB. Their original aspect ratios are preserved, non-essential metadata is omitted, and native lazy loading and asynchronous decoding reduce the initial page load. Alternative text is centrally editable through `gallery` in `js/content.js`.
+Fifteen uploaded live photos from the Belfeld jam session appear in a responsive masonry gallery directly below About. Their original aspect ratios are preserved, with explicit dimensions, native lazy loading, and asynchronous decoding. Alternative text is centrally editable through `gallery` in `js/content.js`.
+
+With JavaScript, each photo opens in a full-screen native dialog viewer. Use the Previous and Next buttons or the left and right arrow keys to browse, and Close, Escape, or the dialog backdrop to exit. The viewer shows the photo number and alternative text, keeps focus inside the dialog, locks background scrolling, and returns focus to the selected photo when closed. Without JavaScript, the gallery remains visible and the viewer stays hidden.
 
 Change the CSS variables in `:root` to adjust the palette. Keep text contrast at or above 4.5:1 for normal-sized text; the automated tests check the key color pairs.
 
@@ -53,7 +55,7 @@ npm test
 npm run check
 ```
 
-The tests cover local assets, content bindings, the English About translation, the eight-photo live gallery, source-link safety, fragment links, responsive and browser-setting support, accessibility basics, theme colors, WCAG AA contrast, booking-email generation, and audio scheduling.
+The tests cover local assets, content bindings, the English About translation, the fifteen-photo live gallery, photo-viewer navigation and accessibility, source-link safety, fragment links, responsive and browser-setting support, accessibility basics, theme colors, WCAG AA contrast, booking-email generation, and audio scheduling.
 
 ## Customize before launch
 

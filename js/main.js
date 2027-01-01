@@ -1,5 +1,6 @@
 import { buildBookingMailto } from './booking.js';
 import { siteContent } from './content.js';
+import { initializeGalleryViewer } from './gallery.js';
 import { scheduleRiff } from './riffs.js';
 
 document.documentElement.classList.add('js');
@@ -28,6 +29,8 @@ document.querySelectorAll('[data-content-href]').forEach((element) => {
     element.setAttribute('href', value);
   }
 });
+
+initializeGalleryViewer(siteContent.gallery.viewer);
 
 document.querySelector('[data-booking-email]').href = `mailto:${siteContent.contact.email}`;
 
