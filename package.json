@@ -6,6 +6,6 @@
   "scripts": {
     "dev": "python3 -m http.server 8000 --bind 127.0.0.1",
     "test": "node --test tests/*.test.js",
-    "check": "node --check js/main.js && node --check js/booking.js && node --check js/content.js && node --check js/riffs.js"
+    "check": "node --check js/main.js && node --check js/booking.js && node --check js/content.js && node --check js/gallery.js && node --check js/riffs.js"
   }
 }

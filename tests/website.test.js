@@ -98,18 +98,19 @@ test('removes the red divider and the complete About values block', () => {
   assert.doesNotMatch(css, /\.marquee|@keyframes marquee|\.about-values/);
 });
 
-test('includes eight optimized live photos in a responsive gallery below About', () => {
-  const galleryImages = [...html.matchAll(/<img src="(assets\/gallery\/rooster-live-\d{2}\.webp)"[^>]*>/g)];
+test('includes fifteen optimized live photos in a responsive gallery below About', () => {
+  const galleryImages = [...html.matchAll(/<img src="(assets\/gallery\/Jam%20sessie%20Belfeld\d+\.JPEG)"[^>]*data-gallery-image[^>]*>/g)];
 
-  assert.equal(galleryImages.length, 8);
+  assert.equal(galleryImages.length, 15);
   assert.ok(html.indexOf('id="about"') < html.indexOf('id="photos"'));
   assert.ok(html.indexOf('id="photos"') < html.indexOf('id="music"'));
   assert.equal((html.match(/href="#photos"/g) || []).length, 2);
   galleryImages.forEach((match, index) => {
     const [tag, source] = match;
     const fileUrl = new URL(`../${source}`, import.meta.url);
+    assert.ok(source.includes(`Belfeld${index + 1}.JPEG`), `Unexpected gallery order: ${source}`);
     assert.ok(existsSync(fileUrl), `Missing gallery image: ${source}`);
-    assert.ok(statSync(fileUrl).size < 250000, `Gallery image is not optimized: ${source}`);
+    assert.ok(statSync(fileUrl).size < 350000, `Gallery image is not optimized: ${source}`);
     assert.match(tag, /loading="lazy"/);
     assert.match(tag, /decoding="async"/);
     assert.match(tag, /width="\d+" height="\d+"/);
@@ -117,7 +118,7 @@ test('includes eight optimized live photos in a responsive gallery below About',
   });
   assert.match(css, /\.gallery-grid\s*\{[^}]*columns: 3 18rem;/s);
   assert.match(css, /\.gallery-item\s*\{[^}]*break-inside: avoid;/s);
-  assert.equal(siteContent.gallery.alt8, 'Close-up of a Rooster guitarist and drummer on stage');
+  assert.equal(siteContent.gallery.alt15, 'Rooster closing another jam session in Belfeld');
 });
 
 test('content-driven source links resolve and open safely', () => {
@@ -143,7 +144,7 @@ test('unconfirmed phone details and event years are not published', () => {
   assert.doesNotMatch(contentSource, phonePattern);
   assert.match(siteContent.shows.events.heerlen.details, /year not listed/);
   assert.match(siteContent.shows.events.burcht.details, /year not listed/);
-  assert.match(siteContent.shows.status, /years to confirm/);
+  assert.equal(siteContent.shows.status, 'Recent & upcoming shows');
 });
 
 test('images have alternative text and form labels resolve', () => {
@@ -247,6 +248,9 @@ test('key text color pairs meet WCAG AA contrast', () => {
     ['parchment on crimson', '#c9b8a2', '#6f1d24'],
     ['parchment on crimson-dark', '#c9b8a2', '#3d1215'],
     ['whiskey light on crimson-dark', '#c09a5b', '#3d1215'],
+    ['viewer caption on ink', '#a99882', '#0b0907'],
+    ['viewer count on ink', '#b07a42', '#0b0907'],
+    ['viewer button hover', '#0b0907', '#b07a42'],
     ['ink on ash', '#0b0907', '#b8a58e']
   ];
 

@@ -29,21 +29,33 @@ export const siteContent = {
     eyebrow: '02 / Live in concert',
     title: 'Live. Loud. Rooster.',
     intro: 'Live at the jam session in Belfeld: raw guitars, deep grooves and the energy of a Rooster night.',
-    alt1: 'Rooster live at the jam session in Belfeld'
-    alt2: 'Live impression from the Belfeld jam session'
-    alt3: 'Raw guitars and deep grooves in Belfeld'
-    alt4: 'The Rooster sound, up close in Belfeld'
-    alt5: 'A night of blues and rock at the Belfeld jam session'
-    alt6: 'Rooster on stage during the Belfeld jam session'
-    alt7: 'Musicians locked in a groove in Belfeld'
-    alt8: 'Strings and voices from the Belfeld jam session'
-    alt9: 'The crowd-side view of Rooster in Belfeld'
-    alt10: 'Amplifiers humming at the Belfeld jam session'
-    alt11: 'Blues licks echoing through the room in Belfeld'
-    alt12: 'Another angle of the Rooster jam session'
-    alt13: 'Band and audience swinging together in Belfeld'
-    alt14: 'Late-night energy at the Belfeld jam session'
-    alt15: 'Rooster closing another jam session in Belfeld'
+    alt1: 'Rooster live at the jam session in Belfeld',
+    alt2: 'Live impression from the Belfeld jam session',
+    alt3: 'Raw guitars and deep grooves in Belfeld',
+    alt4: 'The Rooster sound, up close in Belfeld',
+    alt5: 'A night of blues and rock at the Belfeld jam session',
+    alt6: 'Rooster on stage during the Belfeld jam session',
+    alt7: 'Musicians locked in a groove in Belfeld',
+    alt8: 'Strings and voices from the Belfeld jam session',
+    alt9: 'The crowd-side view of Rooster in Belfeld',
+    alt10: 'Amplifiers humming at the Belfeld jam session',
+    alt11: 'Blues licks echoing through the room in Belfeld',
+    alt12: 'Another angle of the Rooster jam session',
+    alt13: 'Band and audience swinging together in Belfeld',
+    alt14: 'Late-night energy at the Belfeld jam session',
+    alt15: 'Rooster closing another jam session in Belfeld',
+    viewer: {
+      title: 'Rooster live in concert',
+      closeLabel: 'Close photo viewer',
+      closeText: 'Close',
+      previousLabel: 'Previous photo',
+      previousText: 'Previous',
+      nextLabel: 'Next photo',
+      nextText: 'Next',
+      viewLabel: 'View photo',
+      photoLabel: 'Photo',
+      ofLabel: 'of'
+    }
   },
   music: {
     title: 'Turn it',
