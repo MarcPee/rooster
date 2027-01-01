@@ -15,13 +15,12 @@ export function formatGalleryCounter(index, length, labels) {
 
 export function initializeGalleryViewer(labels) {
   const dialog = document.querySelector('[data-photo-viewer]');
-  const gallery = document.querySelector('.gallery-grid');
 
-  if (!dialog || !gallery || typeof dialog.showModal !== 'function') {
+  if (!dialog || typeof dialog.showModal !== 'function') {
     return;
   }
 
-  const images = [...gallery.querySelectorAll('[data-gallery-image]')];
+  const images = [...document.querySelectorAll('[data-gallery-image]')];
   const viewerImage = dialog.querySelector('[data-viewer-image]');
   const caption = dialog.querySelector('[data-viewer-caption]');
   const counter = dialog.querySelector('[data-viewer-count]');
