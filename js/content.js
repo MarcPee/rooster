@@ -28,7 +28,7 @@ export const siteContent = {
   gallery: {
     eyebrow: '02 / Live in concert',
     title: 'Live. Loud. Rooster.',
-    intro: 'Live at the jam session in Belfeld: raw guitars, deep grooves and the energy of a Rooster night.',
+    intro: 'Live at the Belfeld jam session and the MOP Tribute afternoon in Weert: raw guitars, deep grooves and the energy of a Rooster night.',
     alt1: 'Rooster live at the jam session in Belfeld',
     alt2: 'Live impression from the Belfeld jam session',
     alt3: 'Raw guitars and deep grooves in Belfeld',
@@ -44,6 +44,21 @@ export const siteContent = {
     alt13: 'Band and audience swinging together in Belfeld',
     alt14: 'Late-night energy at the Belfeld jam session',
     alt15: 'Rooster closing another jam session in Belfeld',
+    alt16: 'Rooster live at the MOP Tribute afternoon in Weert'
+    alt17: 'Guitars ringing at Café-Zaal De Hoek in Weert'
+    alt18: 'The Rooster sound at the MOP Tribute afternoon'
+    alt19: 'Band and crowd together in Weert'
+    alt20: 'Blues licks at the MOP Tribute afternoon'
+    alt21: 'Rooster in full swing at Café-Zaal De Hoek'
+    alt22: 'A close-up of the Rooster groove in Weert'
+    alt23: 'Live energy from the MOP Tribute afternoon'
+    alt24: 'Strings and voices in Weert'
+    alt25: 'The MOP Tribute stage from up close'
+    alt26: 'Rooster powering through a set in Weert'
+    alt27: 'Deep grooves at the MOP Tribute afternoon'
+    alt28: 'Another angle of Rooster live in Weert'
+    alt29: 'Late-afternoon blues at Café-Zaal De Hoek'
+    alt30: 'Rooster wrapping up the MOP Tribute afternoon'
     viewer: {
       title: 'Rooster live in concert',
       closeLabel: 'Close photo viewer',
