@@ -55,10 +55,10 @@ export const siteContent = {
     titleAccent: 'crowd.',
     intro: 'From blues and rock legends to old and modern classics, every Rooster show is a celebration.',
     cardLabel: 'Found shows',
-    status: 'Source dates • years to confirm',
+    status: 'Recent & upcoming shows',
     date: 'LIVE／LIVE',
     cardTitle: 'Our music, live on stage.',
-    cardDescription: 'Public sources list appearances at Cultuurhuis Heerlen and De Burcht in Brunssum. Event years are not listed; new dates are being confirmed.',
+    cardDescription: 'From Cultuurhuis Heerlen and De Burcht in Brunssum to Weekend@HipPeace in Stein and the MOP Tribute afternoon in Weert: recent Rooster appearances and the latest dates.',
     events: {
       heerlen: {
         title: 'Cultuurhuis Heerlen',
@@ -69,6 +69,18 @@ export const siteContent = {
         title: 'De Burcht Band Night',
         details: 'Saturday 29 March • 20:00 • free entry • Wieënweg 18, 6445 CE Brunssum • with Jams Bond, Sweet Chili & Long Hill Vintage Connection • year not listed',
         sourceLabel: 'Public Facebook post source'
+      },
+      hippiece: {
+        title: 'Weekend@HipPeace',
+        details: '20 June • 20:30–21:30 • free entry • Stein, Luxembourg'
+      },
+      mop: {
+        title: 'MOP Tribute afternoon',
+        details: 'Sunday 28 June 2026 • 14:00 • Café-Zaal De Hoek, Biest 112, Weert • with The Barking Birds'
+      },
+      sjilvend: {
+        title: 'Sjilvend Rock(t) — edition 20',
+        details: '30 August 2026 • 16:30 • cancelled due to illness in the band — we hope to rock with you another time'
       },
       booking: {
         title: 'Book Rooster',
@@ -98,6 +110,14 @@ export const siteContent = {
     facebookUrl: 'https://www.facebook.com/p/Rooster-Blues-Rock-Band-61555300747383/',
     youtubeLabel: 'YouTube',
     youtubeUrl: 'https://www.youtube.com/@RoosterBluesRockBand'
+  },
+  posters: {
+    hippieceCaption: 'Weekend@HipPeace • 20 June • 20:30 • free entry • Stein (Luxembourg)',
+    hippieceAlt: 'Rooster poster for the Weekend@HipPeace festival in Stein, Luxembourg',
+    mopCaption: 'MOP Tribute afternoon • Sunday 28 June • 14:00 • Café-Zaal De Hoek, Weert • with The Barking Birds',
+    mopAlt: 'Rooster poster for the MOP Tribute afternoon at Café-Zaal De Hoek in Weert',
+    sjilvendCaption: 'Sjilvend Rock(t), edition 20 • 30 August • 16:30 • cancelled',
+    sjilvendAlt: 'Rooster poster for Sjilvend Rock(t), edition 20'
   },
   sources: {
     cultuurhuis: 'https://www.cultuurhuisheerlen.nl/programma/rooster-blues-rock-band-billy-and-the-beavers',

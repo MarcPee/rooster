@@ -1716,3 +1716,57 @@ html:not(.js) .audio-status {
     stroke: CanvasText;
   }
 }
+
+
+/* Concert posters */
+.poster-grid {
+  display: grid;
+  margin-top: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.poster-item {
+  margin: 0;
+}
+
+.poster-item img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--electric);
+  outline: 1px solid rgb(201 184 162 / 22%);
+  outline-offset: -5px;
+  background: rgb(23 17 13 / 88%);
+  box-shadow: 5px 5px 0 rgb(0 0 0 / 45%);
+  filter: saturate(0.82) contrast(1.08) brightness(0.86);
+  transition: filter 200ms ease, transform 200ms ease;
+}
+
+.poster-item img:hover {
+  transform: scale(1.015);
+  filter: saturate(1) contrast(1.05) brightness(1);
+}
+
+.poster-item figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-family: var(--condensed);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  .poster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .poster-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
